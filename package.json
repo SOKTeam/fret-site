@@ -1,0 +1,21 @@
+{
+  "name": "fret-site",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "shots": "node scripts/app-shots.mjs",
+    "og": "node scripts/og-image.mjs",
+    "carriers": "node scripts/carriers.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "7.4.7",
+    "tailwindcss": "^4.1.18"
+  }
+}

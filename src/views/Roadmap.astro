@@ -1,0 +1,32 @@
+---
+// The roadmap: available, next, later and not planned, as calm lines, the
+// stage pinned on the left. An item that starts with "S.O.K Server:" gets a
+// small tag. Same content as docs/project/roadmap.md of Fret. Mockup: feuille-de-route.html.
+import Layout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { langOf } from '../i18n/config';
+import { rich, t } from '../i18n';
+import '../styles/roadmap.css';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang).roadmap;
+function split(item: string) {
+  const m = item.match(/^(S\.O\.K Server)\s?:\s(.+)$/);
+  return m ? { tag: m[1], text: m[2] } : { tag: '', text: item };
+}
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHead title={`${text.h1[0]} <span>${text.h1[1]}</span>`} lead={text.lead} />
+  <main>
+    <div class="wrap rm-list">
+      {text.stages.map((stage) => (
+        <section class={`rm-st rm-${stage.key}`}>
+          <div class="rm-side"><h2><i aria-hidden="true"></i>{stage.title}</h2><p>{stage.sub}</p><span>{stage.items.length}</span></div>
+          <ul>{stage.items.map((item) => { const { tag, text: rest } = split(item); return <li>{tag && <span class="rm-tag">{tag}</span>}<span>{rest}</span></li>; })}</ul>
+        </section>
+      ))}
+    </div>
+    <p class="wrap rm-foot" set:html={rich(text.foot, lang)} />
+  </main>
+</Layout>

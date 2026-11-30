@@ -1,0 +1,30 @@
+---
+// A page of the user guide. Its Markdown is styled by .prose (guide.css).
+import { render } from 'astro:content';
+import GuideLayout from '../layouts/GuideLayout.astro';
+import GuideHead from '../components/guide/GuideHead.astro';
+import type { GuidePage } from '../lib/guide';
+import { langOf, localize } from '../i18n/config';
+import { t } from '../i18n';
+import { guidePages } from '../lib/guide';
+
+interface Props {
+  page: GuidePage;
+}
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const lang = langOf(Astro.url.pathname);
+const pages = await guidePages(lang);
+const number = String(pages.findIndex((p) => p.slug === page.slug) + 1).padStart(2, '0');
+const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+---
+
+<GuideLayout title={page.data.title} description={page.data.description} current={page.slug} toc={toc}>
+  <GuideHead title={page.data.title} lead={page.data.description}>
+    <p class="font-mono text-xs leading-[normal] text-faint"><a class="hover:text-ink" href={localize('/guide', lang)}>{t(lang).chrome.guide}</a> / {number}</p>
+  </GuideHead>
+  <div class="prose">
+    <Content />
+  </div>
+</GuideLayout>

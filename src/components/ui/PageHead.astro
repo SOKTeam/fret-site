@@ -1,0 +1,17 @@
+---
+// The head of an inner page: a two-tone title on the left, a lead on the
+// right (stacked on phones). It starts under the top bar, which lies over the
+// page. `title` and `lead` may hold HTML (a muted <span>, a link).
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<div class="wrap">
+  <header class="phead grid gap-5 mid:grid-cols-2 mid:gap-14 items-end pt-28 mid:pt-38 pb-12">
+    <h1 class="font-[650] text-[44px] tab:text-[64px] mid:text-[72px] leading-[1.02] tracking-[-0.045em] text-balance" set:html={title} />
+    {lead && <p class="text-[17px] tab:text-lg text-muted max-w-[34em] [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px] [&_a:hover]:text-accent-text" set:html={lead} />}
+  </header>
+</div>

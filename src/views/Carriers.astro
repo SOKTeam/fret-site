@@ -1,0 +1,64 @@
+---
+// The carriers: the four routes as filters, a search by name or domain, and
+// two calm tables (forwarders, hosters). Built from src/data/carriers.ts, read from
+// Fret itself (scripts/carriers.mjs). Each route has its anchor (#debrid, #premium,
+// #free, #direct) for the links of the menu and the footer. Mockup: transporteurs.html.
+import Layout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { FORWARDERS, HOSTERS, COUNTS } from '../data/carriers';
+import { langOf } from '../i18n/config';
+import { t } from '../i18n';
+import '../styles/carriers.css';
+
+const lang = langOf(Astro.url.pathname);
+const all = t(lang);
+const text = all.carriers;
+const names = all.chrome.routes.names;
+const routes = [['all', text.all, COUNTS.forwarders + COUNTS.hosters], ['debrid', names[0], COUNTS.forwarders], ['premium', names[1], COUNTS.premium], ['free', names[2], COUNTS.free], ['direct', names[3], '']];
+const data = {
+  forwarders: FORWARDERS.map((f) => ({ n: f.name, dom: f.domains.join(' · '), all: f.domains.join(' '), acc: f.key === 'token' ? text.token : text.key })),
+  // Past three domains, the first one and "and its aliases"; the search still finds them all.
+  hosters: HOSTERS.map((h) => ({ n: h.name, dom: h.domains.length > 3 ? `${h.domains[0]} ${text.andAliases}` : h.domains.join(' · '), all: h.domains.join(' '), prem: h.premium ? text.premium[h.premium] : '', free: h.free, why: h.why ? text.why[h.why] : '', dir: h.folders })),
+  t: text,
+};
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHead title={`${text.h1[0]} <span>${text.h1[1]}</span>`} lead={text.lead} />
+  <main class="wrap tr pb-30">
+    <div class="bar">
+      <div class="routes" id="routes" role="group" aria-label={text.filterAria}>{routes.map(([k, l, c], i) => <button type="button" data-k={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}{c !== '' && <sup>{c}</sup>}</button>)}</div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg><input id="q" type="search" placeholder={text.search} aria-label={text.searchAria} autocomplete="off" /></label>
+    </div>
+    <div id="list"></div>
+    <span id="debrid"></span><span id="premium"></span><span id="free"></span><span id="direct"></span>
+    <p class="src">{text.source}</p>
+  </main>
+</Layout>
+
+<script is:inline define:vars={{ D: data }}>
+{
+  const T = D.t;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const plural = (tpl, n) => { const [one, many] = tpl.split('|'); return (n > 1 ? many : one).replace('{n}', n); };
+  let route = ['debrid', 'premium', 'free', 'direct'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all', q = '';
+  const rb = document.getElementById('routes');
+  const drawRoutes = () => [...rb.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === route ? 'true' : 'false'));
+  const yes = (s) => `<span class="y">✓ ${esc(s)}</span>`, no = (s) => `<span class="n">${esc(s)}</span>`;
+  const freeCell = (h) => '<div>' + (h.free < 0 ? no(T.no) + `<span class="d">${esc(h.why)}</span>` : yes(h.free === 0 ? T.unlimited : plural(T.doors, h.free)) + (h.why ? `<span class="d">${esc(h.why)}</span>` : '')) + '</div>';
+  const hit = (o) => !q || (o.n + ' ' + o.all).toLowerCase().includes(q);
+  const table = (title, n, cols, rows) => `<h2>${esc(title)}${n !== '' ? `<span>${n}</span>` : ''}</h2><div class="scroll"><table><colgroup><col class="c1"></colgroup>${cols ? `<thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows}</tbody></table></div>`;
+  const draw = () => {
+    let html = '';
+    const f = D.forwarders.filter(hit), h = D.hosters.filter(hit).filter((x) => (route === 'premium' ? x.prem : route === 'free' ? x.free >= 0 : true));
+    if ((route === 'all' || route === 'debrid') && f.length) html += table(T.forwarders, f.length, T.colsForwarders, f.map((x) => `<tr><td><b>${esc(x.n)}</b><small>${esc(x.dom)}</small></td><td data-l="${esc(T.colsForwarders[1])}">${no(x.acc)}</td><td data-l="${esc(T.colsForwarders[2])}">${no(T.opens)}</td></tr>`).join(''));
+    if (['all', 'premium', 'free'].includes(route) && h.length) html += table(T.hosters, h.length, T.colsHosters, h.map((x) => `<tr><td><b>${esc(x.n)}</b><small>${esc(x.dom)}</small></td><td data-l="${esc(T.colsHosters[1])}">${x.prem ? yes(x.prem) : no(T.no)}</td><td data-l="${esc(T.colsHosters[2])}">${freeCell(x)}</td><td data-l="${esc(T.colsHosters[3])}">${x.dir ? yes(T.yes) : no(T.no)}</td></tr>`).join(''));
+    if ((route === 'all' || route === 'direct') && (!q || 'http https'.includes(q) || T.direct.toLowerCase().includes(q))) html += table(T.direct, '', null, `<tr><td><b>${esc(T.otherLink)}</b><small>http:// · https://</small></td><td data-l="${esc(T.how)}">${no(T.otherHow)}</td></tr>`);
+    document.getElementById('list').innerHTML = html || `<div class="empty">${T.empty.replace('{q}', esc(q))}</div>`;
+  };
+  rb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; route = b.dataset.k; drawRoutes(); draw(); });
+  document.getElementById('q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); draw(); });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['debrid', 'premium', 'free', 'direct'].includes(h)) { route = h; drawRoutes(); draw(); } });
+  drawRoutes(); draw();
+}
+</script>

@@ -1,0 +1,43 @@
+---
+// The releases: one row per published version, its date, its Linux archives and
+// its notes. The only page with version numbers. Before the first release, a
+// line says so. Same frame as the releases page of the S.O.K site.
+import Layout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { getAllReleases } from '../lib/release.js';
+import { langOf, LOCALES } from '../i18n/config';
+import { rich, t } from '../i18n';
+
+const releases = await getAllReleases();
+const lang = langOf(Astro.url.pathname);
+const text = t(lang).releases;
+const dateFormatter = new Intl.DateTimeFormat(LOCALES[lang], { year: 'numeric', month: 'long', day: 'numeric' });
+const formatDate = (iso: string) => (iso ? dateFormatter.format(new Date(iso)) : '');
+const downloads = (r: any) => [r.linux?.amd64 && ['Linux x86_64', r.linux.amd64.url], r.linux?.arm64 && ['Linux aarch64', r.linux.arm64.url]].filter(Boolean) as [string, string][];
+const cols = 'grid-cols-[minmax(0,1fr)_auto] tab:grid-cols-[170px_190px_minmax(0,1fr)_auto] gap-x-7 gap-y-2 items-baseline';
+---
+
+<Layout title={text.title} description={text.description}>
+  <PageHead title={`${text.h1[0]} <span>${text.h1[1]}</span>`} lead={text.lead} />
+  <main class="pb-30">
+    <div class="wrap">
+      {releases.length === 0 ? (
+        <p class="py-10 border-t border-line-strong text-muted [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px]" set:html={rich(text.unavailable, lang)} />
+      ) : (
+        <div role="table" aria-label={text.h1.join(' ')}>
+          <div class={`hidden tab:grid ${cols} pb-3.5 border-b border-line-strong font-semibold text-[11px] leading-none tracking-[0.12em] uppercase text-faint`} role="row">{text.cols.map((c) => <span role="columnheader">{c}</span>)}<span role="columnheader"></span></div>
+          {releases.map((r, i) => (
+            <div class={`relative grid ${cols} py-[22px] border-b border-line`} role="row">
+              <span class="flex items-baseline gap-2.5 font-semibold text-[22px] leading-none tracking-[-0.025em]" role="cell">{r.version}{i === 0 && <em class="font-mono font-medium text-[11px] not-italic tracking-normal text-accent-text">{text.latest}</em>}</span>
+              <span class="font-mono text-[13px] text-muted text-right tab:text-left" role="cell">{formatDate(r.date)}</span>
+              <span class="col-span-2 tab:col-span-1 flex flex-wrap gap-x-[18px] gap-y-1.5 text-[13.5px]" role="cell">
+                {downloads(r).length ? downloads(r).map(([label, href]) => <a class="text-ink hover:text-accent-text" href={href}>{label}</a>) : <span class="text-faint">{text.noArchive}</span>}
+              </span>
+              <a class="col-span-2 tab:col-span-1 text-[13.5px] whitespace-nowrap text-ink underline decoration-line-strong underline-offset-[3px] hover:text-accent-text" href={r.notesUrl} role="cell">{text.notes}</a>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </main>
+</Layout>

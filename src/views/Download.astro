@@ -1,0 +1,55 @@
+---
+// The download page: Docker, recommended, in one lit block (Fret is installed
+// on the machine that downloads, not always the one the visitor uses: no
+// system detection), the three facts to know, then the other ways as calm rows.
+// No version and no file names: the type only. Mockup: telecharger.html.
+import Layout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { getLatestRelease, GITHUB, IMAGE } from '../lib/release.js';
+import { softwareApplicationSchema } from '../lib/seo.js';
+import { langOf, localize } from '../i18n/config';
+import { rich, t } from '../i18n';
+import '../styles/download.css';
+
+const release = await getLatestRelease();
+const lang = langOf(Astro.url.pathname);
+const text = t(lang).download;
+const here = (path: string) => localize(path, lang);
+const pull = `docker pull ${IMAGE}`;
+const hrefs = [release.linux.amd64.url, release.linux.arm64.url, here('/guide/getting-started'), `${GITHUB}/blob/main/CONTRIBUTING.md`];
+---
+
+<Layout title={text.title} description={text.description} jsonLd={softwareApplicationSchema(release, Astro.site, lang)}>
+  <PageHead title={`${text.h1[0]} <span>${text.h1[1]}</span>`} lead={text.lead} />
+  <main class="wrap pb-30">
+    <section class="dl-main" aria-label={text.recommended}>
+      <div class="dl-way">
+        <span class="dl-tag">{text.recommended}</span>
+        <b>Docker</b>
+        <div class="dl-compat">{text.dockerCompat}</div>
+        <button class="dl-copy" type="button" data-copy={pull} data-idle={text.clickToCopy} data-done={text.copied} data-failed={text.copyFailed}>{pull}<em>{text.clickToCopy}</em></button>
+        <div class="dl-acts"><a class="key primary lg" href={here('/guide/getting-started')}>{text.installGuide}</a><a class="key lg" href={`${GITHUB}/blob/main/compose.yaml`}>{text.composeFile}</a></div>
+        <p class="dl-note" set:html={text.dockerNote} />
+      </div>
+    </section>
+    <section class="dl-need">{text.needs.map(([b, p]) => <div><b>{b}</b><p set:html={p} /></div>)}</section>
+    <section class="dl-others">
+      <h2 class="label mb-[18px]">{text.others}</h2>
+      {text.ways.map(([name, compat, key], i) => (
+        <div class="dl-row"><b>{name}</b><div class="dl-compat">{compat}</div><div class="dl-k"><a class="key small" href={hrefs[i]}>{key}</a></div></div>
+      ))}
+    </section>
+    <p class="dl-foot [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px]" set:html={rich(text.foot, lang)} />
+  </main>
+</Layout>
+
+<script is:inline>
+  // The docker command, copied with one click.
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const em = b.querySelector('em');
+    try { await navigator.clipboard.writeText(b.dataset.copy); em.textContent = b.dataset.done; }
+    catch { em.textContent = b.dataset.failed; }
+    b.classList.add('done');
+    setTimeout(() => { em.textContent = b.dataset.idle; b.classList.remove('done'); }, 1600);
+  }));
+</script>

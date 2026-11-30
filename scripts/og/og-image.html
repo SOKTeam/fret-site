@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- The share image of the site (public/og-image.png, 1200 x 630): option A of the mockup,
+     the hero of the home page. Rendered by scripts/og-image.mjs; fonts are those of the site. -->
+<html lang="en"><head><meta charset="utf-8"><title>Fret share image</title>
+<style>
+@font-face { font-family: "Geist"; src: url("../../public/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("../../public/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Libre Barcode 128"; src: url("../../public/fonts/LibreBarcode128.woff2") format("woff2"); }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #080808; }
+.card { position: relative; width: 1200px; height: 630px; }
+/* The cards: fixed 1200x630, never themed (the image is a file). */
+.card{font-family:Geist,sans-serif;overflow:hidden;color:#f3f2ef;background:#080808}
+.card .brand{position:absolute;display:flex;align-items:center;gap:14px;font:650 34px/1 Geist;letter-spacing:-.02em}
+.card .t{position:absolute;font-weight:650;letter-spacing:-.045em;line-height:1}
+.card .t span{color:#a9a7a1}
+.card .meta{position:absolute;font:500 19px/1.4 "Geist Mono",monospace;color:#a9a7a1;letter-spacing:.01em}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,0,.26),transparent)}
+
+/* The label, as in the app (ShippingLabel). */
+.lbl{position:absolute;width:272px;background:linear-gradient(#faf9f4,#ecebe3);color:#111213;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 0 rgba(0,0,0,.35),0 30px 40px rgba(0,0,0,.5);overflow:hidden;transform-origin:50% 50%}
+.lbl .k{font:600 8px/10px Geist;letter-spacing:.16em;color:#5d5c57}
+.lbl .v{font:10px/14px "Geist Mono";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl .hd{display:flex;justify-content:space-between;align-items:center;padding:11px 16px 9px;border-bottom:3px solid #111213;font:600 10px/12px "Geist Mono";letter-spacing:.08em}
+.lbl .hd b{display:flex;align-items:center;gap:6px;letter-spacing:.18em;font-weight:600}
+.lbl .id{display:flex;gap:12px;padding:10px 16px 0}
+.lbl .id>div:first-child{flex:1}
+.lbl .num{font:500 34px/38px "Geist Mono";letter-spacing:-.045em}
+.lbl .mx{width:48px;height:48px;flex:none;display:grid;grid-template-columns:repeat(12,1fr)}
+.lbl .mx i.on{background:#111213}
+.lbl .nm{padding:6px 16px 10px;font:600 12px/16px Geist;color:#2c2c29}
+.lbl .rt{display:flex;background:#111213;color:#f4f3ec;position:relative}
+.lbl .rt .k{color:inherit;opacity:.7}
+.lbl .door{padding:7px 16px 8px;border-right:1px solid rgba(244,243,236,.2)}
+.lbl .big{font:600 38px/40px "Geist Mono";letter-spacing:-.03em}
+.lbl .to{flex:1;padding:8px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.lbl .to .v{font-size:12px;line-height:16px}
+.lbl .wt{text-align:right;font-weight:600}
+.lbl .prog{position:absolute;left:0;bottom:0;height:3px;width:38%;background:#ffc400}
+.lbl .cells{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid #111213}
+.lbl .cells>div{padding:6px 8px 6px 12px}
+.lbl .cells>div:first-child{padding-left:16px}
+.lbl .cells>div+div{border-left:1px solid rgba(17,18,19,.18)}
+.lbl .code{margin:10px 16px 0;height:44px;overflow:hidden;font:60px/44px "Libre Barcode 128";text-align:center;white-space:nowrap}
+.lbl .rd{padding:3px 16px 12px;text-align:center;font:9px/12px "Geist Mono";letter-spacing:.3em;color:#5d5c57}
+.lbl .tear{margin:0 12px;border-top:1.5px dashed rgba(17,18,19,.3)}
+.lbl .sh{padding:8px 16px 0;display:flex;justify-content:space-between;font:600 8px/10px Geist;letter-spacing:.16em;color:#5d5c57}
+.lbl .stub{position:relative;height:150px}
+.stamp{position:absolute;font:600 15px/1 "Geist Mono";letter-spacing:.12em;padding:7px 12px;border:2.5px solid currentColor;border-radius:6px;box-shadow:inset 0 0 0 2px transparent,0 0 0 3px transparent;outline:1.5px solid currentColor;outline-offset:3px;text-align:center}
+.stamp small{display:block;font-size:8px;letter-spacing:.2em;margin-top:4px;opacity:.85}
+.ring{position:absolute;width:66px;height:66px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:600 11px "Geist Mono"}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px solid currentColor}
+</style></head><body><div class="card" id="card"></div>
+<script>
+const logo = (s, c) => `<svg viewBox="0 0 512 508" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="48" stroke-linejoin="round" stroke-linecap="round"><path d="M124 121 256 62 442 146 256 229 70 146 70 360 256 446 442 360 442 146"/><path d="M256 284V446"/></svg>`;
+// Code 128 B and the 2D code, as on the site.
+const glyph = (v) => String.fromCharCode(v < 95 ? v + 32 : v + 100);
+const barcode = (n) => { const v = [...n].map((c) => c.charCodeAt(0) - 32); const s = v.reduce((a, x, i) => a + x * (i + 1), 104); return glyph(104) + v.map(glyph).join('') + glyph(s % 103) + glyph(106); };
+const matrix = (n) => { let x = [...n].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); let out = ''; for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++) { x = (x * 1103515245 + 12345) >>> 0; let on = ((x >>> 16) & 1) === 0; if (c === 0 || r === 11) on = true; else if (r === 0) on = c % 2 === 0; else if (c === 11) on = r % 2 === 1; out += `<i class="${on ? 'on' : ''}"></i>`; } return out; };
+const label = (style, stub) => `<div class="lbl" style="${style}">
+ <div class="hd"><b>${logo(13, 'currentColor')}FRET</b><span>1/3</span></div>
+ <div class="id"><div><div class="k">PARCEL</div><div class="num">FR-0318</div></div><div class="mx">${matrix('FR-0318')}</div></div>
+ <div class="nm">Sintel.2010.2160p.part1.rar</div>
+ <div class="rt"><div class="door"><div class="k">DOOR</div><div class="big">02</div></div><div class="to"><div><div class="k">TO</div><div class="v">warehouse/Films/Sintel/</div></div><div class="v wt">1.4 GB</div></div><i class="prog"></i></div>
+ <div class="cells"><div><div class="k">FROM</div><div class="v">1fichier</div></div><div><div class="k">SHIPMENT</div><div class="v">Sintel (2010)</div></div><div><div class="k">SERVICE</div><div class="v">STANDARD</div></div></div>
+ <div class="code">${barcode('FR-0318')}</div><div class="rd">FR 0318 3011 2104</div>
+ <div class="tear"></div><div class="sh"><span>TRACKING STUB</span><span>FR-0318</span></div>
+ <div class="stub">${stub}</div></div>`;
+const ink = '#6b6a64', gold = '#a07a00', green = '#3f8a5c';
+const stubTransit = `<div class="ring" style="left:16px;top:12px;color:${ink};opacity:.7">21:04</div><div class="stamp" style="left:100px;top:10px;color:${gold};transform:rotate(-6deg);font-size:19px">IN TRANSIT<small>21:05 · DOOR 02</small></div><div class="stamp" style="left:118px;top:78px;color:${ink};opacity:.5;transform:rotate(3deg)">PICKED UP<small>VIA ALLDEBRID</small></div>`;
+
+document.getElementById('card').innerHTML = `<div class="glow" style="width:900px;height:900px;right:-260px;top:-300px"></div>
+  <div class="brand" style="left:72px;top:64px">${logo(40, '#ffc400')}Fret</div>
+  <div class="t" style="left:72px;top:214px;font-size:84px">Every file travels<br><span>as a parcel.</span></div>
+  <div class="meta" style="left:72px;top:448px">The self-hosted download manager<br>Docker image · Linux binary · free and open source</div>
+  ${label('left:792px;top:58px;transform:scale(1.3) rotate(-4deg);transform-origin:0 0', stubTransit)}`;
+document.fonts.ready.then(() => document.body.dataset.ready = '1');
+</script></body></html>

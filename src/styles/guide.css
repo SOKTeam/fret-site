@@ -1,0 +1,43 @@
+/* The Markdown of the guide pages: what the content renders (headings,
+   lists, code, tables, quotes) has no classes, so it is styled here. The
+   frame of the guide is written with Tailwind in GuideLayout.astro. */
+.prose { max-width: 720px; margin-top: 40px; font-size: 16.5px; line-height: 1.7; color: var(--muted); }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose h2 { font: 650 30px/1.15 var(--ui); letter-spacing: -0.03em; color: var(--ink); margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.prose h3 { font: 600 19px/1.3 var(--ui); letter-spacing: -0.015em; color: var(--ink); margin: 36px 0 0; scroll-margin-top: 24px; }
+.prose p, .prose ul, .prose ol { margin: 14px 0 0; }
+.prose ul, .prose ol { padding-left: 20px; }
+.prose li { margin-top: 6px; }
+.prose li::marker { color: var(--faint); }
+.prose code { font: 0.86em var(--mono); color: var(--ink); background: var(--raised); border-radius: 5px; padding: 2px 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.prose pre { margin: 18px 0 0; padding: 18px 20px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); overflow-x: auto; }
+.prose pre code { background: none; box-shadow: none; padding: 0; font-size: 13px; line-height: 1.65; color: var(--ink); }
+.prose table { width: 100%; margin: 22px 0 0; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+.prose th { text-align: left; font: 600 11px/1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding: 0 16px 12px 0; border-bottom: 1px solid var(--line-strong); }
+.prose td { vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); }
+.prose blockquote { margin: 20px 0 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--accent); color: var(--ink); }
+.prose blockquote p:first-child { margin-top: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.prose a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.prose a:hover { color: var(--accent-text); }
+.prose pre, .prose pre span { background-color: var(--surface) !important; color: var(--ink) !important; }
+.prose pre span { background: none !important; }
+.prose td:first-child { white-space: nowrap; }
+.prose pre { font: 13px/1.6 var(--mono); }
+.prose img { max-width: 100%; height: auto; border-radius: 10px; }
+@media (max-width: 47.49rem) {
+  .prose { font-size: 16px; }
+  .prose table { display: block; overflow-x: auto; }
+}
+/* Fret: the keys, the notes and the "go further" box of the guide pages. */
+.prose kbd { font: 0.8em var(--mono); color: var(--ink); padding: 2px 7px; border-radius: 6px; background: var(--surface); box-shadow: inset 0 -1px 0 var(--line-strong), inset 0 0 0 1px var(--line-strong); }
+.prose .more { margin-top: 48px; padding: 20px 22px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.prose .more b { display: block; color: var(--ink); font-size: 15px; }
+.prose .more p { margin: 6px 0 0; font-size: 14.5px; }
+@media (max-width: 47.49rem) {
+  .prose table, .prose thead, .prose tbody, .prose tr, .prose td { display: block; }
+  .prose thead { display: none; }
+  .prose tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .prose td { padding: 2px 0; border: 0; white-space: normal; }
+  .prose td:first-child { color: var(--ink); font-weight: 600; white-space: normal; }
+}

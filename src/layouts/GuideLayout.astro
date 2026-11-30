@@ -1,0 +1,77 @@
+---
+// The frame of the user guide: the numbered pages on the left, the page in
+// the middle, its sections on the right ("On this page") and the previous /
+// next pages under it. On phones the pages become a row of pills. The
+// Markdown of the pages is styled by .prose in guide.css.
+import Layout from './BaseLayout.astro';
+import { langOf, localize } from '../i18n/config';
+import { fill, t } from '../i18n';
+import { guidePages } from '../lib/guide';
+import '../styles/guide.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  // id of the current doc page; undefined on the guide home page
+  current?: string;
+  // the h2 sections of the page, for "On this page"
+  toc?: { slug: string; text: string }[];
+}
+
+const { title, description, current, toc = [] } = Astro.props;
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang).guide;
+const pages = await guidePages(lang);
+const index = pages.findIndex((page) => page.slug === current);
+const prev = index > 0 ? pages[index - 1] : undefined;
+const next = index >= 0 && index < pages.length - 1 ? pages[index + 1] : undefined;
+const pageHref = (slug: string) => localize(`/guide/${slug}`, lang);
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<Layout title={fill(text.titleSuffix, { title })} description={description}>
+  <main class="grid tab:grid-cols-[190px_minmax(0,1fr)] wide:grid-cols-[210px_minmax(0,1fr)_200px] gap-6 tab:gap-16 max-w-[1240px] mx-auto pt-24 tab:pt-36 pb-30 pl-[max(24px,env(safe-area-inset-left,0px))] pr-[max(24px,env(safe-area-inset-right,0px))]">
+    <aside class="tab:sticky tab:top-8 self-start" aria-label={text.label}>
+      <p class="mt-1.5 mb-[18px] font-semibold text-[11px] leading-none tracking-[0.12em] uppercase text-faint">{text.label}</p>
+      <nav class="flex tab:block gap-2 overflow-x-auto tab:overflow-visible pb-1.5 tab:pb-0 [scrollbar-width:none]" id="gnav">
+        <a class="block tab:flex flex-none tab:gap-3 tab:items-baseline px-3 py-[7px] tab:py-2 tab:pl-3.5 tab:pr-0 tab:-ml-3.5 rounded-full tab:rounded-none bg-raised tab:bg-transparent tab:border-l tab:border-line font-medium text-[13.5px] tab:text-[14.5px] leading-[normal] text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg tab:aria-[current=page]:bg-transparent tab:aria-[current=page]:text-ink tab:aria-[current=page]:border-accent" href={localize('/guide', lang)} aria-current={current === undefined ? 'page' : undefined}><span class="hidden tab:inline-block w-4 font-mono text-[11px] text-faint"></span>{text.overview}</a>
+        {pages.map((page, i) => (
+          <a class="block tab:flex flex-none tab:gap-3 tab:items-baseline px-3 py-[7px] tab:py-2 tab:pl-3.5 tab:pr-0 tab:-ml-3.5 rounded-full tab:rounded-none bg-raised tab:bg-transparent tab:border-l tab:border-line font-medium text-[13.5px] tab:text-[14.5px] leading-[normal] text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg tab:aria-[current=page]:bg-transparent tab:aria-[current=page]:text-ink tab:aria-[current=page]:border-accent" href={pageHref(page.slug)} aria-current={page.slug === current ? 'page' : undefined}><span class="hidden tab:inline-block w-4 font-mono text-[11px] text-faint">{num(i)}</span>{page.data.title}</a>
+        ))}
+      </nav>
+    </aside>
+
+    <article class="min-w-0">
+      <slot />
+      {(prev || next) && (
+        <nav class="grid grid-cols-2 gap-4 max-w-[720px] mt-20 border-t border-line-strong">
+          {prev ? <a class="group py-[22px]" href={pageHref(prev.slug)}><small class="block font-mono text-xs leading-[normal] text-faint">{text.previous}</small><b class="block mt-1.5 font-semibold text-xl leading-[1.2] tracking-[-0.02em] group-hover:text-accent-text">{prev.data.title}</b></a> : <span></span>}
+          {next && <a class="group py-[22px] text-right" href={pageHref(next.slug)}><small class="block font-mono text-xs leading-[normal] text-faint">{text.next}</small><b class="block mt-1.5 font-semibold text-xl leading-[1.2] tracking-[-0.02em] group-hover:text-accent-text">{next.data.title}</b></a>}
+        </nav>
+      )}
+    </article>
+
+    <aside class="hidden wide:block sticky top-8 self-start" aria-label={text.onThisPage} id="gtoc">
+      {toc.length > 0 && <p class="mt-1.5 mb-[18px] font-semibold text-[11px] leading-none tracking-[0.12em] uppercase text-faint">{text.onThisPage}</p>}
+      {toc.map((h) => <a class="block py-1.5 text-[13.5px] text-faint hover:text-ink [&.on]:text-ink" href={`#${h.slug}`} data-id={h.slug}>{h.text}</a>)}
+    </aside>
+  </main>
+
+  <script is:inline>
+    {
+      // The section being read is lit in "On this page"; the current page
+      // is scrolled into view in the row of pills on phones.
+      const links = [...document.querySelectorAll('#gtoc a[data-id]')];
+      const onScroll = () => {
+        let cur = null;
+        links.forEach((a) => { const h = document.getElementById(a.dataset.id); if (h && h.getBoundingClientRect().top < 140) cur = a; });
+        links.forEach((a) => a.classList.toggle('on', a === cur));
+      };
+      if (links.length) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+      const gnav = document.getElementById('gnav');
+      const on = gnav.querySelector('[aria-current]');
+      if (on && gnav.scrollWidth > gnav.clientWidth) gnav.scrollLeft = on.offsetLeft - 24;
+    }
+  </script>
+</Layout>

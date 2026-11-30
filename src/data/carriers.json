@@ -1,0 +1,117 @@
+{
+  "forwarders": [
+    {
+      "id": "alldebrid",
+      "name": "AllDebrid",
+      "credentials": "key"
+    },
+    {
+      "id": "realdebrid",
+      "name": "Real-Debrid",
+      "credentials": "key"
+    }
+  ],
+  "hosters": [
+    {
+      "id": "1fichier",
+      "name": "1fichier",
+      "domains": [
+        "1fichier.com",
+        "alterupload.com",
+        "cjoint.net",
+        "desfichiers.com",
+        "dfichiers.com",
+        "dl4free.com",
+        "megadl.fr",
+        "mesfichiers.org",
+        "piecejointe.net",
+        "pjointe.com",
+        "tenvoi.com"
+      ],
+      "freeSlots": 1,
+      "credentials": "key",
+      "folders": false
+    },
+    {
+      "id": "rapidgator",
+      "name": "Rapidgator",
+      "domains": [
+        "rapidgator.net",
+        "rapidgator.asia",
+        "rg.to"
+      ],
+      "freeSlots": 1,
+      "credentials": "login_password",
+      "folders": false
+    },
+    {
+      "id": "mega",
+      "name": "MEGA",
+      "domains": [
+        "mega.nz",
+        "mega.co.nz",
+        "mega.io",
+        "mega.app"
+      ],
+      "freeSlots": 1,
+      "credentials": "none",
+      "folders": true
+    },
+    {
+      "id": "googledrive",
+      "name": "Google Drive",
+      "domains": [
+        "drive.google.com",
+        "docs.google.com",
+        "drive.usercontent.google.com"
+      ],
+      "freeSlots": 0,
+      "credentials": "none",
+      "folders": true
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "domains": [
+        "dropbox.com",
+        "db.tt"
+      ],
+      "freeSlots": 0,
+      "credentials": "none",
+      "folders": false
+    },
+    {
+      "id": "mediafire",
+      "name": "MediaFire",
+      "domains": [
+        "mediafire.com"
+      ],
+      "freeSlots": 0,
+      "credentials": "none",
+      "folders": true
+    },
+    {
+      "id": "pixeldrain",
+      "name": "Pixeldrain",
+      "domains": [
+        "pixeldrain.com",
+        "pixeldra.in",
+        "pixeldrain.net"
+      ],
+      "freeSlots": 2,
+      "credentials": "key",
+      "folders": true
+    },
+    {
+      "id": "wetransfer",
+      "name": "WeTransfer",
+      "domains": [
+        "wetransfer.com",
+        "we.tl"
+      ],
+      "freeSlots": 0,
+      "credentials": "none",
+      "folders": false
+    }
+  ]
+}

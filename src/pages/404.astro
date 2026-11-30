@@ -1,0 +1,44 @@
+---
+// One page for every unknown address: English here, then the script shows the
+// texts of the language of the address asked (/fr/… → French). The address is
+// shown on a stamp, like a parcel that came back.
+import Layout from '../layouts/BaseLayout.astro';
+import { LANGUAGES, localize } from '../i18n/config';
+import { t } from '../i18n';
+
+const text = t('en').notFound;
+const texts = Object.fromEntries(LANGUAGES.map((lang) => [lang, { ...t(lang).notFound, homeHref: localize('/', lang), guideHref: localize('/guide', lang) }]));
+---
+
+<Layout title={text.title} description={text.description} noindex>
+  <div class="wrap">
+    <header class="pt-40 pb-28 tab:pt-48 tab:pb-40 text-center">
+      <p class="label">404</p>
+      <h1 class="mt-4 mx-auto max-w-[12em] font-[650] text-[40px] tab:text-[64px] leading-[1.04] tracking-[-0.045em] text-balance" id="nf-heading">{text.heading}.</h1>
+      <p class="mt-[22px] mx-auto max-w-[32em] text-base tab:text-lg text-muted text-balance" id="nf-text">{text.text}</p>
+      <div class="inline-flex flex-wrap justify-center items-center gap-3.5 max-w-full mt-11 px-[18px] py-3.5 rounded-[10px] bg-surface shadow-[inset_0_0_0_1px_var(--line-strong),0_30px_60px_-30px_var(--drop)]" aria-hidden="true">
+        <code class="font-mono text-sm leading-[normal] text-ink text-left wrap-anywhere" id="nf-path">/</code>
+        <em class="font-mono font-medium text-xs leading-[normal] not-italic text-ko whitespace-nowrap uppercase tracking-[0.08em]" id="nf-stamp">{text.heading}</em>
+      </div>
+      <div class="flex justify-center flex-wrap gap-2.5 mt-10">
+        <a class="key primary" href="/" id="nf-home">{text.home}</a>
+        <a class="key" href="/guide" id="nf-guide">{text.guide}</a>
+      </div>
+    </header>
+  </div>
+</Layout>
+
+<script is:inline define:vars={{ texts }}>
+  const lang = location.pathname.split('/')[1];
+  document.getElementById('nf-path').textContent = decodeURIComponent(location.pathname);
+  const x = texts[lang];
+  if (x) {
+    document.documentElement.lang = lang;
+    document.title = x.title;
+    document.getElementById('nf-heading').textContent = x.heading + '.';
+    document.getElementById('nf-text').textContent = x.text;
+    document.getElementById('nf-stamp').textContent = x.heading;
+    const home = document.getElementById('nf-home'); home.textContent = x.home; home.href = x.homeHref;
+    const guide = document.getElementById('nf-guide'); guide.textContent = x.guide; guide.href = x.guideHref;
+  }
+</script>

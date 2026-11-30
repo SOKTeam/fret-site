@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+import Header from '../components/shared/Header.astro';
+import Footer from '../components/shared/Footer.astro';
+import { LANGUAGES, LOCALES, langOf, localize, unlocalize } from '../i18n/config';
+import { t } from '../i18n';
+
+interface Props {
+	title?: string;
+	description?: string;
+	// Social preview image, relative to the site root
+	image?: string;
+	// Structured data (JSON-LD) describing the page
+	jsonLd?: Record<string, unknown>;
+	// Keep the page out of search results (e.g. the 404 page)
+	noindex?: boolean;
+	// A chapter bar, shown once the element `localAfter` is scrolled past
+	chapters?: { href: string; label: string }[];
+	localAfter?: string;
+}
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang);
+
+const {
+	title = text.meta.title,
+	description = text.meta.description,
+	image = "/og-image.png",
+	jsonLd,
+	noindex = false,
+	chapters,
+	localAfter = '.phead',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+// The same page in every language, for search engines (hreflang).
+const page = unlocalize(Astro.url.pathname);
+const alternates = LANGUAGES.map((other) => ({
+	hreflang: other === 'pt' ? 'pt-PT' : other,
+	href: new URL(localize(page, other), Astro.site).href,
+}));
+const ogLocale = (code: string) => code.replace('-', '_');
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		{!noindex && alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+		{!noindex && <link rel="alternate" hreflang="x-default" href={new URL(page, Astro.site).href} />}
+
+		<!-- Icons -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
+		<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+
+		<!-- Social previews (Open Graph / Twitter) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Fret" />
+		<meta property="og:locale" content={ogLocale(LOCALES[lang])} />
+		{LANGUAGES.filter((other) => other !== lang).map((other) => <meta property="og:locale:alternate" content={ogLocale(LOCALES[other])} />)}
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={text.meta.imageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="generator" content={Astro.generator} />
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+	</head>
+	<body>
+		<Header />
+		{chapters && (
+			<div class="local fixed z-30 inset-x-0 top-0 h-[52px] bg-bg/94 border-b border-line -translate-y-full [&.on]:translate-y-0 transition-transform duration-[280ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none" id="local" data-after={localAfter}>
+				<div class="wrap flex items-center gap-7 h-full">
+					<a class="font-bold text-[15px] whitespace-nowrap" href="#top">Fret</a>
+					<nav class="flex gap-0.5 nav:mx-auto overflow-x-auto [scrollbar-width:none]" aria-label={text.chrome.chapters} id="chapters">{chapters.map((c) => <a class="relative flex items-center h-[52px] px-[11px] font-medium text-[13px] text-faint whitespace-nowrap hover:text-ink aria-[current=true]:text-ink aria-[current=true]:after:absolute aria-[current=true]:after:inset-x-[11px] aria-[current=true]:after:-bottom-px aria-[current=true]:after:h-px aria-[current=true]:after:bg-ink" href={c.href}>{c.label}</a>)}</nav>
+					<a class="key small primary hidden! nav:inline-flex!" href={localize('/download', lang)}>{text.chrome.download}</a>
+				</div>
+				<div class="absolute left-0 -bottom-px h-px w-full bg-accent origin-left scale-x-[var(--pg,0)]" id="prog"></div>
+			</div>
+		)}
+		<div id="top"></div>
+		<slot />
+		<Footer />
+		{chapters && (
+			<script is:inline>
+				(() => {
+					const local = document.getElementById('local');
+					const prog = document.getElementById('prog');
+					const after = document.querySelector(local.dataset.after);
+					const links = [...local.querySelectorAll('#chapters a')];
+					const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+					function onScroll() {
+						local.classList.toggle('on', !!after && after.getBoundingClientRect().bottom < 60);
+						const max = document.documentElement.scrollHeight - innerHeight;
+						prog.style.setProperty('--pg', String(max > 0 ? scrollY / max : 0));
+						let cur = -1;
+						targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) cur = i; });
+						links.forEach((a, i) => a.setAttribute('aria-current', String(i === cur)));
+					}
+					addEventListener('scroll', onScroll, { passive: true });
+					onScroll();
+				})();
+			</script>
+		)}
+	</body>
+</html>
+

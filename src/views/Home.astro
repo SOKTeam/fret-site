@@ -1,0 +1,352 @@
+---
+// The home page: the opening (the label of the app, pinned while six chapters
+// scroll by, a stamp landing at each one), then the live dock, the four routes,
+// privacy as a register, installation, questions and the closing call.
+// Validated mockup: .impeccable/refs/site-maquettes/accueil.html (Fret repo).
+import Layout from '../layouts/BaseLayout.astro';
+import ShippingLabel from '../components/home/ShippingLabel.astro';
+import { getLatestRelease, IMAGE } from '../lib/release.js';
+import { softwareApplicationSchema } from '../lib/seo.js';
+import { COUNTS } from '../data/carriers';
+import { langOf, localize, LOCALES } from '../i18n/config';
+import { fill, t } from '../i18n';
+import '../styles/home.css';
+
+const release = await getLatestRelease();
+const lang = langOf(Astro.url.pathname);
+const all = t(lang);
+const text = all.home;
+const here = (path: string) => localize(path, lang);
+const two = ([a, b]: string[]) => `${a} <span>${b}</span>`;
+const L = text.label;
+const labelFields = { parcel: L.parcel, door: L.door, to: L.to, from: L.from, shipment: L.shipment, service: L.service, stub: L.stub };
+const gb = (n: number) => new Intl.NumberFormat(LOCALES[lang], { style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 }).format(n);
+// The times of the six steps of parcel FR-0318 (they are not translated).
+const times = ['21:04', '21:04', '21:05', '21:19', '21:21', '21:21'];
+// The four example links of the routes chapter, and the result of each route they went through.
+const examples = [
+  { link: 'rapidgator.net/file/4be1c07a', num: 'FR-0340', r: [['ok', 'taken', 'viaAllDebrid']] },
+  { link: '1fichier.com/?k7x2m9q4ld', num: 'FR-0341', r: [['ko', 'refused', 'quota'], ['ok', 'taken', 'yourAccount']] },
+  { link: 'mega.nz/file/Qx9kTb2R', num: 'FR-0342', r: [['skip', 'notConcerned', 'notInSubscription'], ['skip', 'notConcerned', 'megaNoAccount'], ['ok', 'taken', 'megaFree']] },
+  { link: 'cdimage.debian.org/…/debian-13.2.0-amd64-DVD-1.iso', num: 'FR-0343', r: [['skip', 'notConcerned', 'unknownHoster'], ['skip', 'notConcerned', 'unknownHoster'], ['skip', 'notConcerned', 'unknownHoster'], ['ok', 'taken', 'segments']] },
+];
+const C = text.install.comments;
+const code = {
+  compose: `<span class="c"># compose.yaml</span>
+services:
+  fret:
+    image: ${IMAGE}:latest
+    container_name: fret
+    restart: unless-stopped
+    ports:
+      - "8080:8080"  <span class="c"># ${C.ports}</span>
+      - "9666:9666"  <span class="c"># ${C.collect}</span>
+    volumes:
+      - fret-data:/data
+      - fret-downloads:/downloads
+    environment:
+      TZ: Europe/Paris  <span class="c"># ${C.tz}</span>
+
+volumes:
+  fret-data:
+  fret-downloads:`,
+  docker: `docker run -d --name fret --restart unless-stopped \\
+  -p 8080:8080 -p 9666:9666 \\
+  -v fret-data:/data -v fret-downloads:/downloads \\
+  -e TZ=Europe/Paris \\
+  ${IMAGE}:latest`,
+  linux: `<span class="c"># ${C.archive}</span>
+tar -xzf fret_*_linux_amd64.tar.gz
+./fret serve`,
+};
+const codes = [code.compose, code.docker, code.linux];
+const script = {
+  locale: LOCALES[lang],
+  steps: text.steps.map((s, i) => ({ s: s.stamp, sub: s.sub, when: times[i] })),
+  dockStamp: L.dockStamp,
+  warehouse: L.warehouse,
+  dock: text.dock,
+  routes: { results: text.routes.results, why: text.routes.why, examples },
+  install: { codes, notes: text.install.notes, copy: text.install.copy, copied: text.install.copied, select: text.install.select },
+};
+---
+
+<Layout jsonLd={softwareApplicationSchema(release, Astro.site, lang)}>
+  <main class="wrap run">
+    <div>
+      <section class="hero">
+        <h1 set:html={two(text.hero.h1)} />
+        <p class="lead">{text.hero.lead}</p>
+        <div class="acts"><a class="key primary lg" href={here('/download')}>{text.hero.download}</a><a class="key lg" href="/docs">{text.hero.docs}</a></div>
+        <div class="plat">{text.hero.platforms}</div>
+        <div class="hint"><i></i>{text.hero.hint}</div>
+      </section>
+      {text.steps.map((s, i) => (
+        <section class="ch" data-i={i} aria-current="false">
+          <div class="when">{s.stamp} · {times[i]}</div>
+          <h2>{s.h}</h2>
+          <p>{s.p}</p>
+          <ul>{s.li.map((li) => <li><span set:html={li} /></li>)}</ul>
+        </section>
+      ))}
+      <section class="end"><p class="note">{text.note}</p></section>
+    </div>
+    <aside class="scene" aria-label={text.hero.labelAria}>
+      <ShippingLabel withFilter number="FR-0318" name="Sintel.2010.2160p.part1.rar" position="1/3" dest={`${L.warehouse}Films/Sintel/`} weight={gb(1.4)} from="1fichier" shipment="Sintel (2010)" service={L.standard} readable="FR 0318 3011 2104" labels={labelFields} ids={{ wrap: 'lw', door: 'door', prog: 'prog', stub: 'stub' }} aria={text.hero.labelAria} />
+      <div class="rail" id="rail" aria-hidden="true">{text.steps.map(() => <span><i></i></span>)}</div>
+    </aside>
+  </main>
+
+  <section class="wrap q" aria-labelledby="q-t">
+    <div class="qs">
+      <div class="qd" aria-label={text.dock.aria}>
+        <div class="qp"><div class="qf e" id="qField">{text.dock.paste}</div><button class="key small primary" id="qSend" type="button" tabindex="-1">{text.dock.ship}</button></div>
+        <div class="qh"><span>{text.dock.atDoors}<sup id="qcD"></sup></span><span id="qSpeed"></span></div>
+        <div id="qDoors"></div>
+        <div class="qh"><span>{text.dock.atDock}<sup id="qcQ"></sup></span></div>
+        <div id="qQueue"></div>
+        <div class="qh"><span>{text.dock.delivered}<sup id="qcL"></sup></span></div>
+        <div id="qDone"></div>
+        <div class="qfoot"><span set:html={text.dock.gauge} /><span>{text.dock.open}</span></div>
+      </div>
+      <p class="qcap">{text.dock.caption}</p>
+    </div>
+    <div>
+      <h2 id="q-t" set:html={two(text.dock.h2)} />
+      <p class="ql">{text.dock.lead}</p>
+      <div class="qpts">{text.dock.points.map(([b, p]) => <div><b>{b}</b><p set:html={p} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="wrap rc" aria-labelledby="rc-t">
+    <div class="rc-top">
+      <h2 id="rc-t" set:html={two(text.routes.h2)} />
+      <p>{text.routes.lead}</p>
+    </div>
+    <div class="rc-tabs" role="tablist" aria-label={text.routes.tabsAria} id="rcTabs">{examples.map((x, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><span>{x.link}</span><i></i></button>)}</div>
+    <div class="rc-line" id="rcLine">
+      <div class="rc-tok" id="rcTok" aria-hidden="true"><span class="qt"></span><span id="rcNum">FR-0340</span></div>
+      {all.chrome.routes.names.map((name, i) => (
+        <div class="rc-st"><i></i><b>{name}</b><p>{all.chrome.routes.descs[i]}</p><div class="rc-res"></div></div>
+      ))}
+    </div>
+    <div class="rc-more"><span>{fill(text.routes.more, { forwarders: COUNTS.forwarders, hosters: COUNTS.hosters })}</span><a href={here('/carriers')}>{text.routes.all}</a></div>
+  </section>
+
+  <section class="wrap pv" aria-labelledby="pv-t">
+    <div class="pv-top">
+      <h2 id="pv-t" set:html={two(text.privacy.h2)} />
+      <p>{text.privacy.lead}</p>
+    </div>
+    <div class="pv-reg" role="table" aria-label={text.privacy.title}>
+      <div class="pv-head"><span class="pv-title">{text.privacy.title}</span><span>{text.privacy.where}</span></div>
+      <div class="pv-cols" role="row">{text.privacy.cols.map((c) => <span role="columnheader">{c}</span>)}</div>
+      {text.privacy.rows.map(([what, where, how]) => (
+        <div class="pv-row" role="row"><b role="cell">{what}</b><span class="w" role="cell">{where}</span><span class="h" role="cell" set:html={how} /></div>
+      ))}
+    </div>
+    <div class="pv-facts">{text.privacy.facts.map(([b, p]) => <div><b>{b}</b><p>{p}</p></div>)}</div>
+  </section>
+
+  <section class="wrap in" aria-labelledby="in-t">
+    <div>
+      <h2 id="in-t" set:html={two(text.install.h2)} />
+      <p class="il">{text.install.lead}</p>
+      <ol>{text.install.steps.map(([b, p], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><b>{b}</b><p set:html={p} /></div></li>)}</ol>
+    </div>
+    <div>
+      <div class="in-box">
+        <div class="in-tabs" role="tablist" id="inTabs">{text.install.tabs.map((tab, i) => <button type="button" role="tab" data-k={i} aria-selected={i === 0 ? 'true' : 'false'}>{tab}</button>)}<button class="in-copy" type="button" id="inCopy">{text.install.copy}</button></div>
+        <pre id="inCode" set:html={codes[0]} />
+        <div class="in-note" id="inNote" set:html={text.install.notes[0]} />
+      </div>
+      <p class="in-plat">{text.install.platforms}</p>
+    </div>
+  </section>
+
+  <section class="wrap fq" aria-labelledby="fq-t">
+    <div class="fq-side">
+      <h2 id="fq-t" set:html={two(text.faq.h2)} />
+      <p>{text.faq.lead}</p>
+      <a href={here('/guide')}>{text.faq.link}</a>
+    </div>
+    <div class="fq-list">{text.faq.items.map(([q, a]) => <div class="fq-it"><h3 set:html={q.replace(/ ([?!:;])/g, '&nbsp;$1')} /><p>{a}</p></div>)}</div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-t">
+    <div class="wrap">
+      <div>
+        <h2 id="cta-t" set:html={two(text.end.h2)} />
+        <p>{text.end.lead}</p>
+        <div class="acts"><a class="key primary lg" href={here('/download')}>{text.hero.download}</a><a class="key lg" href="/docs">{text.hero.docs}</a></div>
+        <div class="plat">{text.end.platforms}</div>
+      </div>
+      <div class="cta-pic">
+        <ShippingLabel number="FR-0001" name={text.end.name} position="1/1" dest={L.warehouse} weight="-" from="-" shipment={text.end.shipment} service={L.standard} readable="FR 0001" labels={labelFields} aria={text.end.aria}>
+          <div class="st" style="left:48px;top:52px;--r:-5deg"><svg viewBox="0 0 176 62" width="176" height="62" aria-hidden="true"><g filter="url(#fret-ink)"><rect x="1.75" y="1.75" width="172.5" height="58.5" rx="6" fill="none" stroke="#3a3a36" stroke-width="3" /><rect x="6.5" y="6.5" width="163" height="49" rx="3" fill="none" stroke="#3a3a36" stroke-width="1" /><line x1="16" y1="19" x2="160" y2="19" stroke="#3a3a36" stroke-width=".8" /><line x1="16" y1="43" x2="160" y2="43" stroke="#3a3a36" stroke-width=".8" /><g fill="#3a3a36" text-anchor="middle"><text x="88" y="16" font-size="6.5" letter-spacing="2">FRET · FR-0001</text><text x="88" y="37" font-size={Math.min(17, 144 / (0.73 * text.end.stamp.length))} font-weight="700" letter-spacing="2.2">{text.end.stamp.toUpperCase()}</text><text x="88" y="52" font-size="6.5" letter-spacing="2">{text.end.stampSub.toUpperCase()}</text></g></g></svg></div>
+        </ShippingLabel>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline define:vars={{ S: script }}>
+{
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const up = (s) => esc(String(s).toUpperCase());
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const unit = (unit, digits = 1) => new Intl.NumberFormat(S.locale, { style: 'unit', unit, minimumFractionDigits: digits, maximumFractionDigits: digits });
+const GB = unit('gigabyte'), MBS = unit('megabyte-per-second'), MIN = unit('minute', 0);
+
+// ---------- The opening: one stamp lands on the stub at each chapter ----------
+{
+  const inks = { dock: '#3a3a36', transit: '#7a5d00', ok: '#1f7a45' };
+  // ink, shape and place on the stub of each of the six steps
+  const look = [['dock', 'post', 2, 4, -9], ['transit', 'rect', 146, 10, 7], ['transit', 'post', 140, 62, 5], ['ok', 'rect', 10, 86, -5], ['ok', 'rect', 150, 138, -8], ['dock', 'big', 8, 150, -5]];
+  const steps = S.steps.map((s, i) => ({ ...s, t: look[i][0], kind: look[i][1], x: look[i][2], y: look[i][3], r: look[i][4] }));
+  const draw = (st, i) => {
+    const c = inks[st.t];
+    if (st.kind === 'post') return `<svg viewBox="0 0 150 80" width="128" height="68"><g filter="url(#fret-ink)" fill="none" stroke="${c}"><circle cx="40" cy="40" r="35" stroke-width="2"/><circle cx="40" cy="40" r="25" stroke-width="1"/><path d="M82 26q8-5 16 0t16 0t16 0t16 0M82 36q8-5 16 0t16 0t16 0t16 0M82 46q8-5 16 0t16 0t16 0t16 0M82 56q8-5 16 0t16 0t16 0t16 0" stroke-width="1.6"/><path id="pt${i}" d="M10 40A30 30 0 0 1 70 40" stroke="none"/><path id="pb${i}" d="M12 40A28 28 0 0 0 68 40" stroke="none"/><g fill="${c}" stroke="none"><text font-size="${Math.min(7.5, 70 / st.s.length)}" letter-spacing="1.4"><textPath href="#pt${i}" startOffset="50%" text-anchor="middle">${up(st.s)}</textPath></text><text font-size="6.5" letter-spacing="1.4"><textPath href="#pb${i}" startOffset="50%" text-anchor="middle">${esc(S.dockStamp)}</textPath></text><text x="40" y="44" font-size="11" text-anchor="middle">${up(st.when)}</text></g></g></svg>`;
+    if (st.kind === 'rect') return `<svg viewBox="0 0 124 44" width="118" height="42"><g filter="url(#fret-ink)"><rect x="1.5" y="1.5" width="121" height="41" rx="3" fill="none" stroke="${c}" stroke-width="2"/><rect x="5" y="5" width="114" height="34" rx="1.5" fill="none" stroke="${c}" stroke-width=".8"/><g fill="${c}" text-anchor="middle"><text x="62" y="21" font-size="${Math.min(10.5, 100 / st.s.length / 0.75)}" font-weight="700" letter-spacing="1.2">${up(st.s)}</text><text x="62" y="32" font-size="7" letter-spacing="1.2">${up(st.sub)}</text></g></g></svg>`;
+    const z = Math.min(17, 144 / (0.73 * st.s.length));
+    return `<svg viewBox="0 0 176 62" width="176" height="62"><g filter="url(#fret-ink)"><rect x="1.75" y="1.75" width="172.5" height="58.5" rx="6" fill="none" stroke="${c}" stroke-width="3"/><rect x="6.5" y="6.5" width="163" height="49" rx="3" fill="none" stroke="${c}" stroke-width="1"/><line x1="16" y1="19" x2="160" y2="19" stroke="${c}" stroke-width=".8"/><line x1="16" y1="43" x2="160" y2="43" stroke="${c}" stroke-width=".8"/><g fill="${c}" text-anchor="middle"><text x="88" y="16" font-size="6.5" letter-spacing="2">FRET · FR-0318</text><text x="88" y="${31 + z * 0.35}" font-size="${z}" font-weight="700" letter-spacing="${z * 0.13}">${up(st.s)}</text><text x="88" y="52" font-size="6.5" letter-spacing="2">${up(st.sub)}</text></g></g></svg>`;
+  };
+  const stub = document.getElementById('stub'), lw = document.getElementById('lw'), door = document.getElementById('door'), prog = document.getElementById('prog');
+  const chs = [...document.querySelectorAll('.ch')], rails = [...document.querySelectorAll('#rail i')];
+  let shown = -1;
+  const setStep = (n) => {
+    if (n === shown) return;
+    const grow = n > shown; shown = n;
+    stub.innerHTML = steps.slice(0, n + 1).map((st, i) => `<div class="st${i < n ? ' old' : ''}${grow && i === n ? ' land' : ''}" style="left:${st.x}px;top:${st.y}px;--r:${st.r}deg">${draw(st, i)}</div>`).join('');
+    if (grow && !still) { lw.classList.remove('thud'); void lw.offsetWidth; lw.classList.add('thud'); }
+    door.textContent = n >= 1 && n <= 2 ? '02' : '-';
+    chs.forEach((c, i) => c.setAttribute('aria-current', i === n ? 'true' : 'false'));
+  };
+  const fit = () => { const narrow = innerWidth <= 900, h = lw.offsetHeight || 640; lw.style.zoom = narrow ? Math.min(0.62, (innerHeight * 0.46) / h) : Math.min(1.16, (innerHeight - 180) / h); };
+  const onScroll = () => {
+    const line = innerHeight * (innerWidth <= 900 ? 0.62 : 0.55); let n = 0;
+    chs.forEach((c, i) => { if (c.getBoundingClientRect().top < line) n = i; });
+    const tr = chs[2].getBoundingClientRect(), f = Math.max(0, Math.min(1, (line - tr.top) / tr.height));
+    prog.style.setProperty('--p', n < 2 ? 0 : n === 2 ? f : 1);
+    rails.forEach((r, i) => { const b = chs[i].getBoundingClientRect(); r.style.setProperty('--f', i < n ? 1 : i === n ? Math.max(0.15, Math.min(1, (line - b.top) / b.height)) : 0); });
+    setStep(n);
+  };
+  fit(); onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+  new ResizeObserver(() => { fit(); onScroll(); }).observe(document.body);
+  document.fonts?.ready.then(fit);
+}
+
+// ---------- The live dock: pasted links become parcels that go through the doors ----------
+{
+  const D = S.dock;
+  const pool = [
+    ['Sintel.2010.2160p.part1.rar', '1fichier', 1.4, '1fichier.com/?k7x2m9q4ld'],
+    ['debian-13.2.0-amd64-DVD-1.iso', D.directLink, 3.9, 'cdimage.debian.org/…/debian-13.2.0-amd64-DVD-1.iso'],
+    ['Big.Buck.Bunny.2008.1080p.mkv', 'Rapidgator', 0.9, 'rapidgator.net/file/4be1c07a'],
+    ['Tears.of.Steel.2012.4K.part2.rar', '1fichier', 1.4, '1fichier.com/?p3hq8wz0ve'],
+    ['Spring.2019.2160p.mkv', 'MEGA', 2.2, 'mega.nz/file/Qx9kTb2R#Lm0'],
+    ['Agent.327.2017.1080p.mp4', 'Google Drive', 0.6, 'drive.google.com/file/d/1aF3x…/view'],
+    ['Charge.2022.4K.zip', 'Pixeldrain', 1.8, 'pixeldrain.com/u/Hk72fQa1'],
+    ['photos-2026.zip', 'WeTransfer', 0.4, 'we.tl/t-9Rk2LmQz'],
+    ['Cosmos.Laundromat.2015.mkv', 'Dropbox', 1.1, 'dropbox.com/s/r8w0…/cosmos.mkv'],
+    ['Elephants.Dream.2006.mkv', 'MediaFire', 0.7, 'mediafire.com/file/2pzq9…'],
+  ];
+  let seq = 330, k = 0;
+  const mk = () => { const [name, host, size, url] = pool[k++ % pool.length]; return { num: 'FR-0' + seq++, name, host, size, url, p: 0, v: 0, ex: false }; };
+  const doors = [mk(), mk(), null, mk()]; doors[0].p = 0.62; doors[1].p = 0.18; doors[3].p = 0.86;
+  const queue = [mk(), mk()]; queue[0].ex = true;
+  const done = [{ ...mk(), st: D.unpacked }, { ...mk(), st: D.deliveredOne }];
+  doors.forEach((d) => d && (d.v = 8 + Math.random() * 7));
+  const $ = (id) => document.getElementById(id);
+  let fresh = new Set(), delivered = 41;
+  const row = (cls, lead, name, sub, state, hair, key) => `<div class="qr ${cls}${fresh.has(key) ? ' n' : ''}">${lead}<div class="qm"><b>${esc(name)}</b><small>${esc(sub)}</small></div>${state}${hair}</div>`;
+  const draw = () => {
+    const busy = doors.filter(Boolean);
+    $('qcD').textContent = busy.length + ' / 4';
+    $('qSpeed').textContent = MBS.format(Math.min(60, busy.reduce((s, d) => s + d.v, 0)));
+    $('qDoors').innerHTML = doors.map((d, i) => {
+      const n = '0' + (i + 1);
+      if (!d) return row('f', `<div class="qn">${n}</div>`, D.free, D.waiting, '', '');
+      const left = Math.max(1, Math.round((d.size * 1024 * (1 - d.p)) / d.v / 60));
+      return row('b', `<div class="qn">${n}</div>`, d.name, `${d.num} · ${d.host} · ${GB.format(d.size)}`, `<div class="qst">${Math.floor(d.p * 100)} %<small>${MIN.format(left)}</small></div>`, `<div class="qhair"><i style="width:${(d.p * 100).toFixed(1)}%"></i></div>`, d.num);
+    }).join('');
+    $('qcQ').textContent = queue.length;
+    $('qQueue').innerHTML = queue.map((d) => row('', '<div class="qt"></div>', d.name, `${d.num} · ${d.host} · ${GB.format(d.size)}`, `<div class="qst">${d.ex ? `<span class="ex">${esc(D.express)}</span>` : ''}<small>${esc(D.registered)}</small></div>`, '', d.num)).join('') || row('f', '<div class="qn"></div>', D.none, D.gone, '', '');
+    $('qcL').textContent = delivered;
+    $('qDone').innerHTML = done.slice(0, 2).map((d) => row('', '<div class="qt"></div>', d.name, `${d.num} · ${S.warehouse}`, `<div class="qst qok">${esc(d.st)}</div>`, '', d.num + 'd')).join('');
+    fresh = new Set();
+  };
+  draw();
+  if (!still) {
+    setInterval(() => {
+      doors.forEach((d, i) => {
+        if (!d) return;
+        d.v = Math.max(5, Math.min(18, d.v + (Math.random() - 0.5) * 1.2)); d.p += (d.v / (d.size * 1024)) * 1.2;
+        if (d.p >= 1) { done.unshift({ ...d, st: /\.(rar|zip)$/.test(d.name) ? D.unpacked : D.deliveredOne }); done.length = Math.min(done.length, 3); delivered++; fresh.add(d.num + 'd'); doors[i] = null; }
+      });
+      // Express first, then the order of arrival
+      doors.forEach((d, i) => { if (!d && queue.length) { const j = Math.max(0, queue.findIndex((x) => x.ex)); const q = queue.splice(j, 1)[0]; q.v = 8 + Math.random() * 7; doors[i] = q; fresh.add(q.num); } });
+      draw();
+    }, 200);
+    const ship = () => {
+      if (queue.length >= 3) return setTimeout(ship, 1500);
+      const next = mk(); next.ex = Math.random() < 0.25;
+      const txt = 'https://' + next.url, f = $('qField'); let c = 0; f.classList.remove('e');
+      const tm = setInterval(() => {
+        c += 2; f.innerHTML = esc(txt.slice(0, c)) + '<i></i>';
+        if (c >= txt.length) { clearInterval(tm); setTimeout(() => { $('qSend').classList.add('on'); setTimeout(() => { $('qSend').classList.remove('on'); f.classList.add('e'); f.textContent = D.paste; queue.push(next); fresh.add(next.num); draw(); setTimeout(ship, queue.length < 2 ? 250 : 1500); }, 220); }, 350); }
+      }, 22);
+    };
+    setTimeout(ship, 1200);
+  }
+}
+
+// ---------- The routes: an example link travels until a route takes it ----------
+{
+  const R = S.routes, X = R.examples;
+  const tabs = document.getElementById('rcTabs'), line = document.getElementById('rcLine'), tok = document.getElementById('rcTok'), num = document.getElementById('rcNum');
+  const st = [...line.querySelectorAll('.rc-st')], btns = [...tabs.children];
+  let run = 0, timer = null, hold = false, resume = null;
+  const HOLD = 4200;
+  const place = (i) => { tok.style.transform = `translateX(${st[i].offsetLeft}px)`; };
+  const show = (i, k) => { const [cls, em, why] = X[i].r[k]; st[k].className = 'rc-st ' + cls; st[k].querySelector('.rc-res').innerHTML = `<em>${esc(R.results[em])}</em>${esc(R.why[why])}`; };
+  const bar = (i, ms) => { btns.forEach((b) => { const t = b.querySelector('i'); t.style.transition = 'none'; t.style.width = '0'; }); const t = btns[i].querySelector('i'); void t.offsetWidth; t.style.transition = `width ${ms}ms linear`; t.style.width = '100%'; };
+  const next = (id, i) => { if (still) return; if (hold) { resume = () => next(id, i); return; } bar(i, HOLD); timer = setTimeout(() => { if (id === run) play((i + 1) % X.length); }, HOLD); };
+  const play = (i) => {
+    const id = ++run; clearTimeout(timer);
+    btns.forEach((b, j) => b.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+    btns.forEach((b) => { const t = b.querySelector('i'); t.style.transition = 'none'; t.style.width = '0'; });
+    num.textContent = X[i].num;
+    st.forEach((e) => { e.className = 'rc-st wait'; e.querySelector('.rc-res').innerHTML = ''; });
+    const last = X[i].r.length - 1;
+    const after = () => { for (let k = last + 1; k < 4; k++) { st[k].className = 'rc-st skip'; st[k].querySelector('.rc-res').innerHTML = `<em>${esc(R.results.notNeeded)}</em>${esc(R.results.onItsWay)}`; } next(id, i); };
+    if (still) { X[i].r.forEach((_, k) => show(i, k)); place(last); after(); return; }
+    tok.style.transition = 'none'; place(0); void tok.offsetWidth; tok.style.transition = '';
+    let k = 0;
+    const step = () => { if (id !== run) return; place(k); timer = setTimeout(() => { if (id !== run) return; show(i, k); if (k < last) { k++; timer = setTimeout(step, X[i].r[k - 1][0] === 'skip' ? 250 : 650); } else after(); }, 650); };
+    timer = setTimeout(step, 150);
+  };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) play(+b.dataset.i); });
+  tabs.addEventListener('pointerenter', () => { hold = true; });
+  tabs.addEventListener('pointerleave', () => { hold = false; if (resume) { const r = resume; resume = null; r(); } });
+  new ResizeObserver(() => place(Math.max(0, st.findIndex((e) => e.classList.contains('ok'))))).observe(line);
+  X[0].r.forEach((_, k) => show(0, k));
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(0); } }, { threshold: 0.35 });
+  io.observe(line);
+}
+
+// ---------- Installation: three ways, the code to copy ----------
+{
+  const I = S.install;
+  const tabs = document.getElementById('inTabs'), code = document.getElementById('inCode'), note = document.getElementById('inNote'), copy = document.getElementById('inCopy');
+  const show = (k) => { code.innerHTML = I.codes[k]; note.innerHTML = I.notes[k]; [...tabs.querySelectorAll('[role=tab]')].forEach((b) => b.setAttribute('aria-selected', +b.dataset.k === k ? 'true' : 'false')); copy.textContent = I.copy; };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) show(+b.dataset.k); });
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = I.copied; }
+    catch { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = I.select; }
+    setTimeout(() => (copy.textContent = I.copy), 1800);
+  });
+}
+}
+</script>

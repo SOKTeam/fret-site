@@ -1,0 +1,29 @@
+---
+// The home of the user guide: the pages as a numbered list.
+import GuideLayout from '../layouts/GuideLayout.astro';
+import GuideHead from '../components/guide/GuideHead.astro';
+import { langOf, localize } from '../i18n/config';
+import { rich, t } from '../i18n';
+import { guidePages } from '../lib/guide';
+
+const lang = langOf(Astro.url.pathname);
+const text = t(lang).guide;
+const pages = await guidePages(lang);
+// The first word stays bright, the rest is muted: "Guide <d'utilisation.>".
+const cut = text.heading.indexOf(' ');
+const heading = cut < 0 ? `${text.heading}.` : `${text.heading.slice(0, cut)} <span>${text.heading.slice(cut + 1)}.</span>`;
+---
+
+<GuideLayout title={text.title} description={text.description}>
+  <GuideHead title={heading} lead={rich(text.intro, lang)}><p class="label">{t(lang).chrome.guide}</p></GuideHead>
+  <nav class="mt-12 border-t border-line-strong">
+    {pages.map((page, i) => (
+      <a class="group grid grid-cols-[32px_minmax(0,1fr)] tab:grid-cols-[44px_minmax(0,1fr)_auto] gap-x-4 gap-y-1 items-baseline py-[22px] border-b border-line" href={localize(`/guide/${page.slug}`, lang)}>
+        <span class="font-mono text-xs leading-[normal] text-faint">{String(i + 1).padStart(2, '0')}</span>
+        <b class="font-semibold text-xl leading-[1.2] tracking-[-0.02em] group-hover:text-accent-text">{page.data.title}</b>
+        <p class="col-start-2 text-[15px] text-muted">{page.data.description}</p>
+        <i class="hidden tab:block row-start-1 col-start-3 not-italic text-faint transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink motion-reduce:transition-none" aria-hidden="true">→</i>
+      </a>
+    ))}
+  </nav>
+</GuideLayout>

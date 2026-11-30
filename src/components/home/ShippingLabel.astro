@@ -1,0 +1,113 @@
+---
+// The parcel label of Fret, drawn as in the app (web/src/lib/components/
+// ShippingLabel.svelte): routing band, barcode, 2D code and the tracking stub.
+// The stamps of the stub are laid by the scripts of the page (.st elements),
+// so their styles are global. The ink filter (#fret-ink) is defined once, by
+// the first label of the page (withFilter).
+interface Props {
+  number: string;
+  name: string;
+  position: string;
+  door?: string;
+  dest: string;
+  weight: string;
+  from: string;
+  shipment: string;
+  service: string;
+  readable: string;
+  labels: { parcel: string; door: string; to: string; from: string; shipment: string; service: string; stub: string };
+  // ids given to the parts the scripts change
+  ids?: { wrap?: string; door?: string; prog?: string; stub?: string };
+  withFilter?: boolean;
+  aria: string;
+  class?: string;
+}
+const { number, name, position, door = '-', dest, weight, from, shipment, service, readable, labels, ids = {}, withFilter = false, aria, class: cls } = Astro.props;
+
+// Code 128 B for the Libre Barcode 128 font: start, data, checksum, stop.
+const glyph = (v: number) => String.fromCharCode(v < 95 ? v + 32 : v + 100);
+const values = [...number].map((c) => c.charCodeAt(0) - 32);
+const sum = values.reduce((s, v, i) => s + v * (i + 1), 104);
+const barcode = glyph(104) + values.map(glyph).join('') + glyph(sum % 103) + glyph(106);
+// The 2D code: a finder border and cells from a small generator seeded by the number.
+let x = [...number].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const cells: boolean[] = [];
+for (let r = 0; r < 12; r++)
+  for (let c = 0; c < 12; c++) {
+    x = (x * 1103515245 + 12345) >>> 0;
+    let on = ((x >>> 16) & 1) === 0;
+    if (c === 0 || r === 11) on = true;
+    else if (r === 0) on = c % 2 === 0;
+    else if (c === 11) on = r % 2 === 1;
+    cells.push(on);
+  }
+---
+
+<div class:list={['lw', cls]} id={ids.wrap} role="img" aria-label={aria}>
+  {withFilter && (
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <filter id="fret-ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.62" result="m" /><feComposite in="SourceGraphic" in2="m" operator="in" result="s" /><feDisplacementMap in="s" in2="n" scale="0.9" /></filter>
+    </svg>
+  )}
+  <div class="halo" aria-hidden="true"></div>
+  <div class="shadow" aria-hidden="true">
+    <article class="flabel">
+      <header class="head"><span class="b"><svg viewBox="0 0 512 508" width="13" height="13" fill="none" stroke="currentColor" stroke-width="48" stroke-linejoin="round" stroke-linecap="round"><path d="M124 121 256 62 442 146 256 229 70 146 70 360 256 446 442 360 442 146" /><path d="M256 284V446" /></svg>FRET</span><span>{position}</span></header>
+      <div class="id"><div><div class="k">{labels.parcel}</div><div class="num">{number}</div></div><div class="mx">{cells.map((on) => <span class:list={{ on }}></span>)}</div></div>
+      <div class="name">{name}</div>
+      <div class="route"><div class="door"><div class="k">{labels.door}</div><div class="big" id={ids.door}>{door}</div></div><div class="to"><div><div class="k">{labels.to}</div><div class="v">{dest}</div></div><div class="v wt">{weight}</div></div><i class="prog" id={ids.prog}></i></div>
+      <div class="cells"><div><div class="k">{labels.from}</div><div class="v">{from}</div></div><div><div class="k">{labels.shipment}</div><div class="v">{shipment}</div></div><div><div class="k">{labels.service}</div><div class="v">{service}</div></div></div>
+      <div class="code">{barcode}</div>
+      <div class="rd">{readable}</div>
+      <div class="tear"></div>
+      <div class="sh"><span>{labels.stub}</span><span>{number}</span></div>
+      <div class="stub" id={ids.stub}><slot /></div>
+    </article>
+  </div>
+</div>
+
+<style>
+  .lw { position: relative; width: 272px; transform: rotate(-1.5deg); }
+  .defs { position: absolute; }
+  .halo { position: absolute; inset: 10% -14% 0; border-radius: 50%; background: radial-gradient(closest-side, var(--ambient), transparent); filter: blur(10px); }
+  .shadow { position: relative; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.35)) drop-shadow(0 22px 22px var(--label-shadow)); }
+  .flabel { --notch: 326px; background: var(--label-grad); color: #111213; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--label-edge); overflow: hidden;
+    mask: radial-gradient(circle 8px at 0 var(--notch), transparent 7.5px, #000 8px) left / 51% 100% no-repeat, radial-gradient(circle 8px at 100% var(--notch), transparent 7.5px, #000 8px) right / 51% 100% no-repeat; }
+  .k { font-size: 8px; line-height: 10px; font-weight: 600; letter-spacing: 0.16em; color: #5d5c57; }
+  .v { font: 10px/14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px 9px; border-bottom: 3px solid #111213; font: 600 10px/12px var(--mono); letter-spacing: 0.08em; }
+  .head .b { display: flex; align-items: center; gap: 6px; letter-spacing: 0.18em; }
+  .id { display: flex; gap: 12px; padding: 10px 16px 0; }
+  .id > div:first-child { flex: 1; min-width: 0; }
+  .num { font: 500 34px/38px var(--mono); letter-spacing: -0.045em; }
+  .mx { width: 48px; height: 48px; flex: none; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .mx .on { background: #111213; }
+  .name { padding: 6px 16px 10px; font-size: 12px; line-height: 16px; font-weight: 600; color: #2c2c29; word-break: break-all; min-height: 42px; }
+  .route { position: relative; display: flex; background: #111213; color: #f4f3ec; }
+  .route .k { color: inherit; opacity: 0.7; }
+  .door { padding: 7px 16px 8px; border-right: 1px solid rgb(244 243 236 / 0.2); }
+  .big { font: 600 38px/40px var(--mono); letter-spacing: -0.03em; }
+  .to { flex: 1; min-width: 0; padding: 8px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .to .v { font-size: 12px; line-height: 16px; }
+  .wt { text-align: right; font-weight: 600; }
+  .prog { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--accent); transition: width 0.25s linear; }
+  .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid #111213; }
+  .cells > div { padding: 6px 8px 6px 12px; min-width: 0; }
+  .cells > div:first-child { padding-left: 16px; }
+  .cells > div + div { border-left: 1px solid rgb(17 18 19 / 0.18); }
+  .code { margin: 10px 16px 0; height: 44px; overflow: hidden; font: 60px/44px var(--barcode); text-align: center; white-space: nowrap; }
+  .rd { padding: 3px 16px 12px; text-align: center; font: 9px/12px var(--mono); letter-spacing: 0.3em; color: #5d5c57; }
+  .tear { margin: 0 12px; border-top: 1.5px dashed rgb(17 18 19 / 0.3); }
+  .sh { padding: 8px 16px 0; display: flex; justify-content: space-between; font-size: 8px; line-height: 10px; font-weight: 600; letter-spacing: 0.16em; color: #5d5c57; }
+  .sh span + span { font-family: var(--mono); letter-spacing: 0.04em; }
+  .stub { position: relative; height: 222px; }
+  /* The stamps, laid by the scripts. */
+  .stub :global(.st) { position: absolute; transform: rotate(var(--r)); transition: opacity 0.3s ease; }
+  .stub :global(.st.old) { opacity: 0.5; }
+  .stub :global(.st.land) { animation: land 0.2s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+  .stub :global(.st text) { font-family: var(--mono); font-weight: 600; }
+  .lw:global(.thud) { animation: thud 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes land { from { opacity: 0; transform: rotate(var(--r)) scale(1.4); } }
+  @keyframes thud { 40% { transform: rotate(-1.5deg) translateY(2px) scale(0.996); } }
+  @media (prefers-reduced-motion: reduce) { .stub :global(.st.land), .lw:global(.thud) { animation: none; } .stub :global(.st), .prog { transition: none; } }
+</style>
