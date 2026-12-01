@@ -1,6 +1,6 @@
 # Fret - Website
 
-Showcase website and user guide of [Fret](https://github.com/opalehq/fret), the self-hosted download manager where every file travels as a parcel. Live at [fretfromsokteam.vercel.app](https://fretfromsokteam.vercel.app).
+Showcase website and user guide of [Fret](https://github.com/opalehq/fret), the self-hosted download manager where every file travels as a parcel. Live at [fret.opalehq.dev](https://fret.opalehq.dev).
 
 It is a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), in eight languages: English, French, German, Spanish, Italian, Polish, European Portuguese and Russian.
 

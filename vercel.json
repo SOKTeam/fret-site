@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "fretfromsokteam.vercel.app"
+        }
+      ],
+      "destination": "https://fret.opalehq.dev/:path*",
+      "permanent": true
+    },
+    {
       "source": "/docs",
       "destination": "https://opalehq.github.io/fret/",
       "permanent": false
