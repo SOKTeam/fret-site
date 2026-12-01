@@ -23,11 +23,11 @@ Por segurança, o envio chega **em espera**: aparece um painel **Recolha** no to
 O navegador envia as ligações para o **seu** computador, não para o NAS. Esse endereço tem portanto de levar ao Fret. Duas formas:
 
 - **uma extensão que permita escolher o endereço** para onde envia: introduza o endereço do seu NAS e a porta `9666`;
-- **um reencaminhamento de porta** do seu computador para o NAS. A página [Collection](https://sokteam.github.io/fret/use/collection/) da documentação dá o comando.
+- **um reencaminhamento de porta** do seu computador para o NAS. A página [Collection](https://opalehq.github.io/fret/use/collection/) da documentação dá o comando.
 
 ## Se nada chegar
 
 - Verifique que **Recolha (Click'n'Load)** está ativada em **Definições › Recolha e desembalagem**: o endereço de escuta é mostrado aí.
 - Se o JDownloader ou o pyLoad funcionarem na mesma máquina, já usam a porta `9666`, e o Fret arranca sem recolha. Feche-os e reinicie o Fret.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/use/collection/">Recolha</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuração</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/use/collection/">Recolha</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuração</a></p></div>

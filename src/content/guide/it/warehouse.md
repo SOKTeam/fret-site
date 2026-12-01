@@ -45,4 +45,4 @@ Clicchi su una spedizione: compare la sua etichetta, con i suoi pacchi e la sua 
 
 A destra della schermata, **Il tuo disco** mostra lo spazio usato e lo spazio libero, e le cartelle più pesanti del magazzino.
 
-<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://sokteam.github.io/fret/use/warehouse/">Il magazzino</a></p></div>
+<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://opalehq.github.io/fret/use/warehouse/">Il magazzino</a></p></div>

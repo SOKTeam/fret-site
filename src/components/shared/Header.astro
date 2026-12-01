@@ -22,7 +22,7 @@ const release = await getLatestRelease();
 const counts = [fill(text.routes.services, { n: COUNTS.forwarders }), fill(text.routes.hosters, { n: COUNTS.premium }), fill(text.routes.hosters, { n: COUNTS.free }), text.routes.everySite];
 const routeHref = ["#debrid", "#premium", "#free", "#direct"].map((anchor) => here(`/carriers${anchor}`));
 const chevron = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>';
-// The Fret logo: the SOKTeam cube, sealed with the yellow tape.
+// The Fret logo: the Opale cube, sealed with the yellow tape.
 const cube = '<svg width="22" height="22" viewBox="0 0 512 508" fill="none" stroke-width="40" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M124 121 256 62 442 146 256 229 70 146 70 360 256 446 442 360 442 146" stroke="currentColor"/><path d="M256 284V446" stroke="currentColor"/><path d="M168 106 349 188V356" stroke="var(--tape)"/></svg>';
 // Shared classes of the top bar.
 const menuItem = "inline-flex items-center gap-1.5 h-9 px-3 rounded-lg font-medium text-sm text-muted hover:text-ink hover:bg-raised aria-expanded:text-ink aria-expanded:bg-raised aria-[current=page]:text-ink [&_svg]:transition-transform [&_svg]:duration-200 aria-expanded:[&_svg]:rotate-180";

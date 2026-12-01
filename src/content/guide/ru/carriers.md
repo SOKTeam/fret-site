@@ -60,4 +60,4 @@ MEGA, Google Drive, Dropbox, MediaFire и WeTransfer не требуют акк�
 
 > **Rapidgator** В бесплатном режиме Rapidgator требует капчу, которую Fret не решает: его ссылки ждут аккаунта или экспедитора, который его поддерживает.
 
-<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://sokteam.github.io/fret/use/carriers/">Перевозчики и экспедиторы</a> · <a href="https://sokteam.github.io/fret/reference/services/">Поддерживаемые сервисы</a></p></div>
+<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://opalehq.github.io/fret/use/carriers/">Перевозчики и экспедиторы</a> · <a href="https://opalehq.github.io/fret/reference/services/">Поддерживаемые сервисы</a></p></div>

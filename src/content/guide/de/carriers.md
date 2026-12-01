@@ -60,4 +60,4 @@ Manche Hoster verlangen außerdem vor jedem Gratis-Download eine Wartezeit: Das 
 
 > **Rapidgator** Im Gratismodus verlangt Rapidgator ein Captcha, das Fret nicht löst: Seine Links warten auf ein Konto oder einen Spediteur, der ihn unterstützt.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/carriers/">Transporteure und Spediteure</a> · <a href="https://sokteam.github.io/fret/reference/services/">Unterstützte Dienste</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/carriers/">Transporteure und Spediteure</a> · <a href="https://opalehq.github.io/fret/reference/services/">Unterstützte Dienste</a></p></div>

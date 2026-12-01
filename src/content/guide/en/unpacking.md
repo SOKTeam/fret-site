@@ -46,4 +46,4 @@ The parcel stays **Delivered**, and its page shows **Unpacking pending** with th
 
 The password you type becomes the password of the shipment. The same action exists in the warehouse: **Unpack again**.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/use/unpacking/">Unpacking</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/use/unpacking/">Unpacking</a></p></div>

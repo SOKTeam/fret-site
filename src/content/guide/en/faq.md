@@ -61,6 +61,6 @@ Fret no longer answers: it is restarting, or the network dropped. The interface 
 
 ### I forgot my password
 
-The [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) page of the documentation explains how to erase it from the server. Fret then asks you for a new one, as on the first run: your shipments, your accounts and your tokens are kept.
+The [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) page of the documentation explains how to erase it from the server. Fret then asks you for a new one, as on the first run: your shipments, your accounts and your tokens are kept.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/reference/statuses/">Statuses</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Troubleshooting</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Upgrading</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/reference/statuses/">Statuses</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Troubleshooting</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Upgrading</a></p></div>

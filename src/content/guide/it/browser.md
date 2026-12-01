@@ -23,11 +23,11 @@ Per sicurezza, la spedizione arriva **in attesa**: in cima alla banchina compare
 Il browser invia i link al **Suo** computer, non al NAS. Quell’indirizzo deve quindi portare a Fret. Due modi:
 
 - **un’estensione che permette di scegliere l’indirizzo** a cui invia: inserisca l’indirizzo del Suo NAS e la porta `9666`;
-- **un inoltro di porta** dal Suo computer al NAS. La pagina [Collection](https://sokteam.github.io/fret/use/collection/) della documentazione fornisce il comando.
+- **un inoltro di porta** dal Suo computer al NAS. La pagina [Collection](https://opalehq.github.io/fret/use/collection/) della documentazione fornisce il comando.
 
 ## Se non arriva nulla
 
 - Verifichi che **Ritiro (Click'n'Load)** sia attivo in **Impostazioni › Ritiro e spacchettamento**: lì è indicato l’indirizzo di ascolto.
 - Se JDownloader o pyLoad funzionano sulla stessa macchina, usano già la porta `9666`, e Fret si avvia senza ritiro. Li chiuda, poi riavvii Fret.
 
-<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://sokteam.github.io/fret/use/collection/">Ritiro</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configurazione</a></p></div>
+<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://opalehq.github.io/fret/use/collection/">Ritiro</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configurazione</a></p></div>

@@ -72,4 +72,4 @@ A slot that ends before it starts runs past midnight: `22:00 → 06:00` covers t
 
 > **Example** To keep your connection free during the day: Monday to Friday, from 08:00 to 19:00, **Limit the gauge** to 2 MB/s.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/use/dock/">The dock</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Dock hours</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Statuses</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/use/dock/">The dock</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Dock hours</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Statuses</a></p></div>

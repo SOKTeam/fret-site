@@ -48,4 +48,4 @@ order: 8
 
 Токены позволяют командной строке и вашим скриптам пользоваться Fret без браузера. Дайте токену название, нажмите **Создать**, затем **Копировать**: он показывается **только один раз**. **Отозвать** удаляет его, и скрипты, которые им пользовались, сразу теряют доступ.
 
-<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://sokteam.github.io/fret/use/settings/">Настройки</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Конфигурация</a> · <a href="https://sokteam.github.io/fret/api/">API</a></p></div>
+<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://opalehq.github.io/fret/use/settings/">Настройки</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Конфигурация</a> · <a href="https://opalehq.github.io/fret/api/">API</a></p></div>

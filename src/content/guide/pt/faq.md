@@ -61,6 +61,6 @@ O Fret deixou de responder: está a reiniciar, ou a rede caiu. A interface volta
 
 ### Esqueci-me da palavra-passe
 
-A página [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) da documentação explica como apagá-la do servidor. O Fret pede-lhe então uma nova, como na primeira utilização: os seus envios, as suas contas e os seus tokens são mantidos.
+A página [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) da documentação explica como apagá-la do servidor. O Fret pede-lhe então uma nova, como na primeira utilização: os seus envios, as suas contas e os seus tokens são mantidos.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/reference/statuses/">Estados</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Resolução de problemas</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Atualização</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/reference/statuses/">Estados</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Resolução de problemas</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Atualização</a></p></div>

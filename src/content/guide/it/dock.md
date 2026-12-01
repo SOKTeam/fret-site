@@ -72,4 +72,4 @@ Una fascia che finisce prima di iniziare scavalca la mezzanotte: `22:00 → 06:0
 
 > **Esempio** Per lasciare libera la connessione durante il giorno: dal lunedì al venerdì, dalle 08:00 alle 19:00, **Riduci la sagoma** a 2 MB/s.
 
-<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://sokteam.github.io/fret/use/dock/">La banchina</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Orari della banchina</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Stati</a></p></div>
+<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://opalehq.github.io/fret/use/dock/">La banchina</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Orari della banchina</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Stati</a></p></div>

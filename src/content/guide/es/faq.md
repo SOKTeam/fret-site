@@ -61,6 +61,6 @@ Fret ya no responde: se está reiniciando, o la red se ha caído. La interfaz se
 
 ### He olvidado mi contraseña
 
-La página [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) de la documentación explica cómo borrarla del servidor. Fret le pide entonces una nueva, como en el primer arranque: sus envíos, sus cuentas y sus tokens se conservan.
+La página [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) de la documentación explica cómo borrarla del servidor. Fret le pide entonces una nueva, como en el primer arranque: sus envíos, sus cuentas y sus tokens se conservan.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/reference/statuses/">Estados</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Solución de problemas</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Actualizar</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/reference/statuses/">Estados</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Solución de problemas</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Actualizar</a></p></div>

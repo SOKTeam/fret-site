@@ -46,4 +46,4 @@ El paquete sigue **Entregado**, y su página muestra **Desempaque pendiente** co
 
 La contraseña que escribe pasa a ser la contraseña del envío. La misma acción existe en el almacén: **Desempaquetar de nuevo**.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/unpacking/">Desempaquetado</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/unpacking/">Desempaquetado</a></p></div>

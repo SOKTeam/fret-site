@@ -23,11 +23,11 @@ Es el caso más sencillo: no hay nada que hacer. Con Docker, basta con comprobar
 El navegador envía los enlaces a **su** ordenador, no al NAS. Esa dirección debe llevar, por tanto, a Fret. Dos maneras:
 
 - **una extensión que permita elegir la dirección** a la que envía: introduzca la dirección de su NAS y el puerto `9666`;
-- **una redirección de puerto** de su ordenador al NAS. La página [Collection](https://sokteam.github.io/fret/use/collection/) de la documentación da el comando.
+- **una redirección de puerto** de su ordenador al NAS. La página [Collection](https://opalehq.github.io/fret/use/collection/) de la documentación da el comando.
 
 ## Si no llega nada
 
 - Compruebe que **Recogida (Click'n'Load)** está activada en **Ajustes › Recogida y desempaque**: allí se muestra la dirección de escucha.
 - Si JDownloader o pyLoad funcionan en la misma máquina, ya usan el puerto `9666`, y Fret arranca sin recogida. Ciérrelos y reinicie Fret.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/collection/">Recogida</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuración</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/collection/">Recogida</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuración</a></p></div>

@@ -18,12 +18,12 @@ order: 1
 docker run -d --name fret --restart unless-stopped \
   -p 8080:8080 -p 9666:9666 \
   -v fret-data:/data -v fret-downloads:/downloads \
-  ghcr.io/sokteam/fret:latest
+  ghcr.io/opalehq/fret:latest
 ```
 
-Fret запускается и сам перезапускается вместе с машиной. Если у вашего NAS есть интерфейс для Docker, контейнер можно создать там, без терминала, с теми же параметрами: образ `ghcr.io/sokteam/fret:latest`, порт `8080` и две папки `/data` и `/downloads`.
+Fret запускается и сам перезапускается вместе с машиной. Если у вашего NAS есть интерфейс для Docker, контейнер можно создать там, без терминала, с теми же параметрами: образ `ghcr.io/opalehq/fret:latest`, порт `8080` и две папки `/data` и `/downloads`.
 
-> **Полезно знать** Ваши файлы попадают в папку, смонтированную в `/downloads`. Чтобы находить их прямо на своей машине, смонтируйте туда одну из своих папок: страница [Installation](https://sokteam.github.io/fret/guide/installation/) документации показывает, как это сделать.
+> **Полезно знать** Ваши файлы попадают в папку, смонтированную в `/downloads`. Чтобы находить их прямо на своей машине, смонтируйте туда одну из своих папок: страница [Installation](https://opalehq.github.io/fret/guide/installation/) документации показывает, как это сделать.
 
 ## Открыть рампу
 
@@ -78,4 +78,4 @@ Fret запускается и сам перезапускается вмест�
 - [Перевозчики и аккаунты](/ru/guide/carriers): как Fret выбирает лучший маршрут для каждого файла.
 - [Отправка из браузера](/ru/guide/browser): отправка одним щелчком с сайта.
 
-<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://sokteam.github.io/fret/guide/installation/">Подробная установка</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Конфигурация</a> · <a href="https://sokteam.github.io/fret/guide/installation/#as-a-systemd-service">Служба systemd</a></p></div>
+<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://opalehq.github.io/fret/guide/installation/">Подробная установка</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Конфигурация</a> · <a href="https://opalehq.github.io/fret/guide/installation/#as-a-systemd-service">Служба systemd</a></p></div>

@@ -72,4 +72,4 @@ Uma faixa que termina antes de começar passa a meia-noite: `22:00 → 06:00` co
 
 > **Exemplo** Para manter a ligação livre durante o dia: de segunda a sexta, das 08:00 às 19:00, **Limitar o gabarito** a 2 MB/s.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/use/dock/">O cais</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Horário do cais</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Estados</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/use/dock/">O cais</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Horário do cais</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Estados</a></p></div>

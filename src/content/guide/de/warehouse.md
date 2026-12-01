@@ -45,4 +45,4 @@ Klicken Sie auf eine Sendung: Ihr Etikett erscheint, mit ihren Paketen und ihrem
 
 Rechts auf dem Bildschirm zeigt **Dein Laufwerk** den belegten und den freien Platz sowie die größten Ordner des Lagers.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/warehouse/">Das Lager</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/warehouse/">Das Lager</a></p></div>

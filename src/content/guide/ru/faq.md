@@ -61,6 +61,6 @@ Fret больше не отвечает: он перезапускается, и
 
 ### Не помню пароль
 
-Страница [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) документации объясняет, как стереть его на сервере. Затем Fret попросит новый, как при первом запуске: ваши отправления, аккаунты и токены сохраняются.
+Страница [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) документации объясняет, как стереть его на сервере. Затем Fret попросит новый, как при первом запуске: ваши отправления, аккаунты и токены сохраняются.
 
-<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://sokteam.github.io/fret/reference/statuses/">Статусы</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Решение проблем</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Обновление</a></p></div>
+<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://opalehq.github.io/fret/reference/statuses/">Статусы</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Решение проблем</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Обновление</a></p></div>

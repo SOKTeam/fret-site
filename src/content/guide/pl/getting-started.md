@@ -18,12 +18,12 @@ Na wybranym komputerze proszę otworzyć terminal i uruchomić to polecenie:
 docker run -d --name fret --restart unless-stopped \
   -p 8080:8080 -p 9666:9666 \
   -v fret-data:/data -v fret-downloads:/downloads \
-  ghcr.io/sokteam/fret:latest
+  ghcr.io/opalehq/fret:latest
 ```
 
-Fret startuje i uruchamia się ponownie sam razem z komputerem. Jeśli NAS ma interfejs do Dockera, można utworzyć kontener tam, bez terminala, z tymi samymi ustawieniami: obraz `ghcr.io/sokteam/fret:latest`, port `8080` i dwa foldery `/data` oraz `/downloads`.
+Fret startuje i uruchamia się ponownie sam razem z komputerem. Jeśli NAS ma interfejs do Dockera, można utworzyć kontener tam, bez terminala, z tymi samymi ustawieniami: obraz `ghcr.io/opalehq/fret:latest`, port `8080` i dwa foldery `/data` oraz `/downloads`.
 
-> **Dobrze wiedzieć** Pliki trafiają do folderu zamontowanego pod `/downloads`. Aby znaleźć je bezpośrednio na swoim komputerze, należy zamontować tam jeden ze swoich folderów: strona [Installation](https://sokteam.github.io/fret/guide/installation/) dokumentacji pokazuje, jak to zrobić.
+> **Dobrze wiedzieć** Pliki trafiają do folderu zamontowanego pod `/downloads`. Aby znaleźć je bezpośrednio na swoim komputerze, należy zamontować tam jeden ze swoich folderów: strona [Installation](https://opalehq.github.io/fret/guide/installation/) dokumentacji pokazuje, jak to zrobić.
 
 ## Otwarcie rampy
 
@@ -78,4 +78,4 @@ Gdy wszystkie paczki przesyłki zostaną doręczone, przesyłka opuszcza rampę 
 - [Przewoźnicy i konta](/pl/guide/carriers): jak Fret wybiera najlepszą trasę dla każdego pliku.
 - [Wysyłanie z przeglądarki](/pl/guide/browser): wysyłka jednym kliknięciem ze strony internetowej.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/guide/installation/">Szczegółowa instalacja</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Konfiguracja</a> · <a href="https://sokteam.github.io/fret/guide/installation/#as-a-systemd-service">Usługa systemd</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/guide/installation/">Szczegółowa instalacja</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Konfiguracja</a> · <a href="https://opalehq.github.io/fret/guide/installation/#as-a-systemd-service">Usługa systemd</a></p></div>

@@ -48,4 +48,4 @@ Diese Einstellungen gelten nur **für diesen Browser**:
 
 Mit Tokens können die Kommandozeile und Ihre Skripte Fret ohne Browser nutzen. Geben Sie dem Token einen Namen, klicken Sie auf **Erstellen** und dann auf **Kopieren**: Er wird **nur einmal** angezeigt. **Widerrufen** löscht ihn, und die Skripte, die ihn nutzten, verlieren sofort den Zugang.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/settings/">Einstellungen</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Konfiguration</a> · <a href="https://sokteam.github.io/fret/api/">API</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/settings/">Einstellungen</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Konfiguration</a> · <a href="https://opalehq.github.io/fret/api/">API</a></p></div>

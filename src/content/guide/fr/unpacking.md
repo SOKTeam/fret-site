@@ -46,4 +46,4 @@ Le colis reste **Livré**, et sa page affiche **Déballage en attente** avec le 
 
 Le mot de passe tapé devient celui de l'envoi. La même action existe dans l'entrepôt : **Déballer à nouveau**.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/unpacking/">Déballage</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/unpacking/">Déballage</a></p></div>

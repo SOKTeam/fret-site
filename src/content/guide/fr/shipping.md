@@ -55,4 +55,4 @@ Fret ne télécharge jamais deux fois la même chose. Un lien déjà sur le quai
 
 Pour le télécharger de nouveau, supprimez ou renommez d'abord le fichier existant, puis ouvrez le colis et cliquez sur **Renvoyer au quai**.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/new-shipment/">Nouvel envoi</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Ligne de commande</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/new-shipment/">Nouvel envoi</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Ligne de commande</a></p></div>

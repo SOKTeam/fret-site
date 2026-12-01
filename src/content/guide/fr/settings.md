@@ -48,4 +48,4 @@ Ces choix ne valent que **pour ce navigateur** :
 
 Les jetons permettent à la ligne de commande et à vos scripts d'utiliser Fret sans navigateur. Donnez un nom au jeton, cliquez sur **Créer**, puis **Copier** : il n'est affiché **qu'une seule fois**. **Révoquer** le supprime, et les scripts qui s'en servaient perdent l'accès aussitôt.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/settings/">Réglages</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuration</a> · <a href="https://sokteam.github.io/fret/api/">API</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/settings/">Réglages</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuration</a> · <a href="https://opalehq.github.io/fret/api/">API</a></p></div>

@@ -60,4 +60,4 @@ Niektóre hostingi wymuszają też oczekiwanie przed każdym darmowym pobraniem:
 
 > **Rapidgator** W trybie darmowym Rapidgator wymaga captcha, której Fret nie rozwiązuje: jego linki czekają na konto lub spedytora, który go obsługuje.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/carriers/">Przewoźnicy i spedytorzy</a> · <a href="https://sokteam.github.io/fret/reference/services/">Obsługiwane usługi</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/carriers/">Przewoźnicy i spedytorzy</a> · <a href="https://opalehq.github.io/fret/reference/services/">Obsługiwane usługi</a></p></div>

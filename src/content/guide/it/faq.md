@@ -61,6 +61,6 @@ Fret non risponde più: si sta riavviando, o la rete è caduta. L’interfaccia 
 
 ### Ho dimenticato la password
 
-La pagina [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) della documentazione spiega come cancellarla dal server. Fret Le chiede allora una nuova password, come al primo avvio: le Sue spedizioni, i Suoi account e i Suoi token vengono conservati.
+La pagina [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) della documentazione spiega come cancellarla dal server. Fret Le chiede allora una nuova password, come al primo avvio: le Sue spedizioni, i Suoi account e i Suoi token vengono conservati.
 
-<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://sokteam.github.io/fret/reference/statuses/">Stati</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Risoluzione dei problemi</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Aggiornamento</a></p></div>
+<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://opalehq.github.io/fret/reference/statuses/">Stati</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Risoluzione dei problemi</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Aggiornamento</a></p></div>

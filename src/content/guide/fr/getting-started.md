@@ -18,12 +18,12 @@ Sur la machine choisie, ouvrez un terminal et lancez cette commande :
 docker run -d --name fret --restart unless-stopped \
   -p 8080:8080 -p 9666:9666 \
   -v fret-data:/data -v fret-downloads:/downloads \
-  ghcr.io/sokteam/fret:latest
+  ghcr.io/opalehq/fret:latest
 ```
 
-Fret démarre, et redémarre tout seul avec la machine. Si votre NAS propose une interface pour Docker, vous pouvez créer le conteneur depuis cette interface, sans terminal, avec les mêmes réglages : l'image `ghcr.io/sokteam/fret:latest`, le port `8080` et les deux dossiers `/data` et `/downloads`.
+Fret démarre, et redémarre tout seul avec la machine. Si votre NAS propose une interface pour Docker, vous pouvez créer le conteneur depuis cette interface, sans terminal, avec les mêmes réglages : l'image `ghcr.io/opalehq/fret:latest`, le port `8080` et les deux dossiers `/data` et `/downloads`.
 
-> **Bon à savoir** Vos fichiers arrivent dans le dossier monté sur `/downloads`. Pour les retrouver directement sur votre machine, montez-y un de vos dossiers : la page [Installation](https://sokteam.github.io/fret/guide/installation/) de la documentation montre comment.
+> **Bon à savoir** Vos fichiers arrivent dans le dossier monté sur `/downloads`. Pour les retrouver directement sur votre machine, montez-y un de vos dossiers : la page [Installation](https://opalehq.github.io/fret/guide/installation/) de la documentation montre comment.
 
 ## Ouvrir le quai
 
@@ -78,4 +78,4 @@ Quand tous les colis d'un envoi sont livrés, l'envoi quitte le quai pour l'**En
 - [Transporteurs et comptes](/fr/guide/carriers) : comment Fret choisit la meilleure route pour chaque fichier.
 - [Envoyer depuis le navigateur](/fr/guide/browser) : expédier en un clic depuis un site.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/guide/installation/">Installation détaillée</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuration</a> · <a href="https://sokteam.github.io/fret/guide/installation/#as-a-systemd-service">Service systemd</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/guide/installation/">Installation détaillée</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuration</a> · <a href="https://opalehq.github.io/fret/guide/installation/#as-a-systemd-service">Service systemd</a></p></div>

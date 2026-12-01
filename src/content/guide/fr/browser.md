@@ -23,11 +23,11 @@ C'est le cas le plus simple : il n'y a rien à faire. Avec Docker, vérifiez seu
 Le navigateur envoie les liens à **votre** ordinateur, pas au NAS. Il faut donc que cette adresse mène jusqu'à Fret. Deux façons de faire :
 
 - **une extension qui laisse choisir l'adresse** d'envoi : indiquez-y l'adresse de votre NAS et le port `9666` ;
-- **un renvoi de port** depuis votre ordinateur vers le NAS. La page [Collecte](https://sokteam.github.io/fret/use/collection/) de la documentation donne la commande.
+- **un renvoi de port** depuis votre ordinateur vers le NAS. La page [Collecte](https://opalehq.github.io/fret/use/collection/) de la documentation donne la commande.
 
 ## Si rien n'arrive
 
 - Vérifiez que **Collecte (Click'n'Load)** est activée dans **Réglages › Collecte et déballage** : l'adresse d'écoute y est affichée.
 - Si JDownloader ou pyLoad tourne sur la même machine, ils occupent déjà le port `9666`, et Fret démarre sans collecte. Fermez-les, puis redémarrez Fret.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/collection/">Collecte</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuration</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/collection/">Collecte</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuration</a></p></div>

@@ -72,4 +72,4 @@ Ein Fenster, das vor seinem Beginn endet, läuft über Mitternacht: `22:00 → 0
 
 > **Beispiel** Um Ihre Leitung tagsüber frei zu halten: Montag bis Freitag, von 08:00 bis 19:00, **Lademaß begrenzen** auf 2 MB/s.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/dock/">Die Rampe</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Rampenzeiten</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Status</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/dock/">Die Rampe</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Rampenzeiten</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Status</a></p></div>

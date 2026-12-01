@@ -61,6 +61,6 @@ Fret antwortet nicht mehr: Es startet neu, oder das Netz ist weg. Die Oberfläch
 
 ### Ich habe mein Passwort vergessen
 
-Die Seite [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) der Dokumentation erklärt, wie Sie es auf dem Server löschen. Fret fragt Sie dann nach einem neuen, wie beim ersten Start: Ihre Sendungen, Ihre Konten und Ihre Tokens bleiben erhalten.
+Die Seite [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) der Dokumentation erklärt, wie Sie es auf dem Server löschen. Fret fragt Sie dann nach einem neuen, wie beim ersten Start: Ihre Sendungen, Ihre Konten und Ihre Tokens bleiben erhalten.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/reference/statuses/">Status</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Problemlösung</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Aktualisieren</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/reference/statuses/">Status</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Problemlösung</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Aktualisieren</a></p></div>

@@ -60,4 +60,4 @@ Some hosters also impose a wait before each free download: the parcel is then **
 
 > **Rapidgator** In free mode, Rapidgator asks for a captcha, which Fret does not solve: its links wait for an account or a forwarder that supports it.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/use/carriers/">Carriers and forwarders</a> · <a href="https://sokteam.github.io/fret/reference/services/">Supported services</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/use/carriers/">Carriers and forwarders</a> · <a href="https://opalehq.github.io/fret/reference/services/">Supported services</a></p></div>

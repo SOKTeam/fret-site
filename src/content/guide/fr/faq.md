@@ -61,6 +61,6 @@ Fret ne répond plus : il redémarre, ou le réseau a coupé. L'interface se rec
 
 ### J'ai oublié mon mot de passe
 
-La page [Dépannage](https://sokteam.github.io/fret/operate/troubleshooting/) de la documentation explique comment l'effacer depuis le serveur. Fret vous en demande alors un nouveau, comme au premier lancement : vos envois, vos comptes et vos jetons sont gardés.
+La page [Dépannage](https://opalehq.github.io/fret/operate/troubleshooting/) de la documentation explique comment l'effacer depuis le serveur. Fret vous en demande alors un nouveau, comme au premier lancement : vos envois, vos comptes et vos jetons sont gardés.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/reference/statuses/">Statuts</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Dépannage</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Mise à jour</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/reference/statuses/">Statuts</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Dépannage</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Mise à jour</a></p></div>
