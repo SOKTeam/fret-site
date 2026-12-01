@@ -18,12 +18,12 @@ On the chosen machine, open a terminal and run this command:
 docker run -d --name fret --restart unless-stopped \
   -p 8080:8080 -p 9666:9666 \
   -v fret-data:/data -v fret-downloads:/downloads \
-  ghcr.io/sokteam/fret:latest
+  ghcr.io/opalehq/fret:latest
 ```
 
-Fret starts, and starts again on its own with the machine. If your NAS has an interface for Docker, you can create the container there, without a terminal, with the same settings: the image `ghcr.io/sokteam/fret:latest`, port `8080` and the two folders `/data` and `/downloads`.
+Fret starts, and starts again on its own with the machine. If your NAS has an interface for Docker, you can create the container there, without a terminal, with the same settings: the image `ghcr.io/opalehq/fret:latest`, port `8080` and the two folders `/data` and `/downloads`.
 
-> **Good to know** Your files arrive in the folder mounted on `/downloads`. To find them straight on your machine, mount one of your folders there: the [Installation](https://sokteam.github.io/fret/guide/installation/) page of the documentation shows how.
+> **Good to know** Your files arrive in the folder mounted on `/downloads`. To find them straight on your machine, mount one of your folders there: the [Installation](https://opalehq.github.io/fret/guide/installation/) page of the documentation shows how.
 
 ## Open the dock
 
@@ -78,4 +78,4 @@ When all the parcels of a shipment are delivered, the shipment leaves the dock f
 - [Carriers and accounts](/guide/carriers): how Fret picks the best route for each file.
 - [Sending from the browser](/guide/browser): ship in one click from a website.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/guide/installation/">Detailed installation</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuration</a> · <a href="https://sokteam.github.io/fret/guide/installation/#as-a-systemd-service">systemd service</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/guide/installation/">Detailed installation</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuration</a> · <a href="https://opalehq.github.io/fret/guide/installation/#as-a-systemd-service">systemd service</a></p></div>

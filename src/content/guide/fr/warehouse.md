@@ -45,4 +45,4 @@ Cliquez sur un envoi : son étiquette s'affiche, avec ses colis et son dossier. 
 
 À droite de l'écran, **Ton disque** montre la place prise et la place libre, et les dossiers les plus lourds de l'entrepôt.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/warehouse/">L'entrepôt</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/warehouse/">L'entrepôt</a></p></div>

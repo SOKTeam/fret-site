@@ -48,4 +48,4 @@ Estas opciones solo se aplican **a este navegador**:
 
 Los tokens permiten a la línea de comandos y a sus scripts usar Fret sin navegador. Dé un nombre al token, haga clic en **Crear** y luego en **Copiar**: se muestra **una sola vez**. **Revocar** lo elimina, y los scripts que lo usaban pierden el acceso al instante.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/settings/">Ajustes</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuración</a> · <a href="https://sokteam.github.io/fret/api/">API</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/settings/">Ajustes</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuración</a> · <a href="https://opalehq.github.io/fret/api/">API</a></p></div>

@@ -78,12 +78,12 @@ const pt: Dict = {
     },
     foot: {
       tagline: 'O gestor de transferências auto-alojado onde cada ficheiro viaja como uma encomenda.',
-      team: 'Um projeto SOKTeam',
+      team: 'Um projeto Opale',
       help: 'Ajuda',
       code: 'Código',
       docker: 'Docker',
       license: 'Licença AGPL-3.0',
-      credits: '© {year} SOKTeam. O Fret não está associado a nenhum dos serviços citados. Transfere o que tem o direito de transferir.',
+      credits: '© {year} Opale. O Fret não está associado a nenhum dos serviços citados. Transfere o que tem o direito de transferir.',
     },
   },
   home: {
@@ -216,7 +216,7 @@ const pt: Dict = {
         ['As suas chaves e contas', 'a mesma base de dados', '<strong>Cifradas com AES.</strong> A chave de cifra fica num ficheiro que só o Fret pode ler.'],
         ['A sua palavra-passe', 'a mesma base de dados, como hash', '<strong>Nunca guardada tal como está:</strong> só o seu hash argon2id, que não permite recuperá-la.'],
         ['Os seus ficheiros', 'a sua pasta de transferências', 'Entregues onde escolheu, e em mais lado nenhum.'],
-        ['O que sai', 'para as transportadoras das suas ligações', '<strong>Nada mais:</strong> sem estatísticas, sem relatórios, sem conta SOKTeam.'],
+        ['O que sai', 'para as transportadoras das suas ligações', '<strong>Nada mais:</strong> sem estatísticas, sem relatórios, sem conta Opale.'],
       ],
       facts: [
         ['Fechado a outros sites', 'Uma página web aberta no seu navegador não pode dar ordens ao Fret em seu lugar.'],
@@ -449,12 +449,12 @@ const pt: Dict = {
     title: 'Versões - Fret',
     description: 'Todas as versões publicadas do Fret, com a data, as transferências e as notas.',
     h1: ['Todas as', 'versões.'],
-    lead: 'Todas as versões publicadas do Fret, da mais recente. A imagem Docker de cada versão é <code>ghcr.io/sokteam/fret</code> com o seu número como tag.',
+    lead: 'Todas as versões publicadas do Fret, da mais recente. A imagem Docker de cada versão é <code>ghcr.io/opalehq/fret</code> com o seu número como tag.',
     cols: ['Versão', 'Data', 'Transferências'],
     latest: 'mais recente',
     notes: 'Notas',
     noArchive: 'só imagem Docker',
-    unavailable: 'Ainda não foi publicada nenhuma versão. Acompanhe o projeto no <a href="https://github.com/SOKTeam/fret">GitHub</a>.',
+    unavailable: 'Ainda não foi publicada nenhuma versão. Acompanhe o projeto no <a href="https://github.com/opalehq/fret">GitHub</a>.',
   },
   guide: {
     title: 'Guia de utilização - Fret',

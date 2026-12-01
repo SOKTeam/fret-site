@@ -72,4 +72,4 @@ order: 3
 
 > **Пример** Чтобы днём канал был свободен: с понедельника по пятницу, с 08:00 до 19:00, **Уменьшить габарит** до 2 МБ/с.
 
-<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://sokteam.github.io/fret/use/dock/">Рампа</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Расписание рампы</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Статусы</a></p></div>
+<div class="more"><b>Подробнее</b><p>Техническая документация (на английском), с подробностями и расширенными настройками: <a href="https://opalehq.github.io/fret/use/dock/">Рампа</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Расписание рампы</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Статусы</a></p></div>

@@ -55,4 +55,4 @@ O Fret nunca transfere duas vezes a mesma coisa. Uma ligação já no cais ou j�
 
 Para a transferir de novo, elimine primeiro o ficheiro existente ou mude-lhe o nome, depois abra a encomenda e clique em **Devolver ao cais**.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/use/new-shipment/">Novo envio</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Linha de comandos</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/use/new-shipment/">Novo envio</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Linha de comandos</a></p></div>

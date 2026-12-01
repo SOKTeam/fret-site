@@ -45,4 +45,4 @@ Click a shipment: its label shows, with its parcels and its folder. You can then
 
 On the right of the screen, **Your disk** shows the space used and the space left, and the heaviest folders of the warehouse.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/use/warehouse/">The warehouse</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/use/warehouse/">The warehouse</a></p></div>

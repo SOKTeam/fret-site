@@ -23,11 +23,11 @@ Das ist der einfachste Fall: Es gibt nichts zu tun. Mit Docker prüfen Sie nur, 
 Der Browser schickt die Links an **Ihren** Computer, nicht an das NAS. Diese Adresse muss also zu Fret führen. Zwei Wege:
 
 - **eine Erweiterung, bei der Sie die Adresse wählen können**, an die sie sendet: Geben Sie die Adresse Ihres NAS und den Port `9666` ein;
-- **eine Portweiterleitung** von Ihrem Computer zum NAS. Die Seite [Collection](https://sokteam.github.io/fret/use/collection/) der Dokumentation nennt den Befehl.
+- **eine Portweiterleitung** von Ihrem Computer zum NAS. Die Seite [Collection](https://opalehq.github.io/fret/use/collection/) der Dokumentation nennt den Befehl.
 
 ## Wenn nichts ankommt
 
 - Prüfen Sie, dass **Abholung (Click'n'Load)** unter **Einstellungen › Abholung und Auspacken** eingeschaltet ist: Dort wird die Empfangsadresse angezeigt.
 - Wenn JDownloader oder pyLoad auf demselben Rechner läuft, belegen sie bereits den Port `9666`, und Fret startet ohne Abholung. Schließen Sie sie und starten Sie Fret neu.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/collection/">Abholung</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Konfiguration</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/collection/">Abholung</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Konfiguration</a></p></div>

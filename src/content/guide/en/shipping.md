@@ -55,4 +55,4 @@ Fret never downloads the same thing twice. A link already on the dock or already
 
 To download it again, first delete or rename the existing file, then open the parcel and click **Send back to the dock**.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/use/new-shipment/">New shipment</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Command line</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/use/new-shipment/">New shipment</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Command line</a></p></div>

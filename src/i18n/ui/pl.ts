@@ -78,12 +78,12 @@ const pl: Dict = {
     },
     foot: {
       tagline: 'Samodzielnie hostowany menedżer pobierania, w którym każdy plik podróżuje jak paczka.',
-      team: 'Projekt SOKTeam',
+      team: 'Projekt Opale',
       help: 'Pomoc',
       code: 'Kod',
       docker: 'Docker',
       license: 'Licencja AGPL-3.0',
-      credits: '© {year} SOKTeam. Fret nie jest powiązany z żadną z wymienionych usług. Pobiera to, do czego pobierania mają Państwo prawo.',
+      credits: '© {year} Opale. Fret nie jest powiązany z żadną z wymienionych usług. Pobiera to, do czego pobierania mają Państwo prawo.',
     },
   },
   home: {
@@ -216,7 +216,7 @@ const pl: Dict = {
         ['Klucze i konta', 'ta sama baza danych', '<strong>Szyfrowane AES.</strong> Klucz szyfrujący leży w pliku, który może czytać tylko Fret.'],
         ['Hasło', 'ta sama baza danych, jako skrót', '<strong>Nigdy nie przechowywane wprost:</strong> tylko jego skrót argon2id, z którego nie da się go odtworzyć.'],
         ['Pliki', 'folder pobierania', 'Doręczane tam, gdzie Państwo wybrali, i nigdzie indziej.'],
-        ['Co wychodzi na zewnątrz', 'do przewoźników Państwa linków', '<strong>Nic poza tym:</strong> żadnych statystyk, raportów ani konta SOKTeam.'],
+        ['Co wychodzi na zewnątrz', 'do przewoźników Państwa linków', '<strong>Nic poza tym:</strong> żadnych statystyk, raportów ani konta Opale.'],
       ],
       facts: [
         ['Zamknięty dla innych stron', 'Strona otwarta w przeglądarce nie może wydawać Fret poleceń w Państwa imieniu.'],
@@ -449,12 +449,12 @@ const pl: Dict = {
     title: 'Wersje - Fret',
     description: 'Wszystkie opublikowane wersje Fret, z datą, plikami do pobrania i opisem zmian.',
     h1: ['Wszystkie', 'wersje.'],
-    lead: 'Wszystkie opublikowane wersje Fret, od najnowszej. Obraz Docker każdej wersji to <code>ghcr.io/sokteam/fret</code> z jej numerem jako tagiem.',
+    lead: 'Wszystkie opublikowane wersje Fret, od najnowszej. Obraz Docker każdej wersji to <code>ghcr.io/opalehq/fret</code> z jej numerem jako tagiem.',
     cols: ['Wersja', 'Data', 'Pliki'],
     latest: 'najnowsza',
     notes: 'Zmiany',
     noArchive: 'tylko obraz Docker',
-    unavailable: 'Nie opublikowano jeszcze żadnej wersji. Można śledzić projekt na <a href="https://github.com/SOKTeam/fret">GitHubie</a>.',
+    unavailable: 'Nie opublikowano jeszcze żadnej wersji. Można śledzić projekt na <a href="https://github.com/opalehq/fret">GitHubie</a>.',
   },
   guide: {
     title: 'Przewodnik użytkownika - Fret',

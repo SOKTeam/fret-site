@@ -4,9 +4,9 @@
 // Before the first release, or if the API is unreachable, the links point to the
 // releases page of the repository: no version number is ever made up.
 
-export const REPO = 'SOKTeam/fret';
+export const REPO = 'opalehq/fret';
 export const GITHUB = `https://github.com/${REPO}`;
-export const IMAGE = 'ghcr.io/sokteam/fret';
+export const IMAGE = 'ghcr.io/opalehq/fret';
 const RELEASES = `${GITHUB}/releases`;
 // A token, when the build has one, lifts the limit of 60 calls an hour.
 const TOKEN = process.env.GITHUB_TOKEN;

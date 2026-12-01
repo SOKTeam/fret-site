@@ -45,4 +45,4 @@ Clique num envio: aparece a sua etiqueta, com as encomendas e a pasta. Pode ent�
 
 À direita do ecrã, **O teu disco** mostra o espaço usado e o espaço livre, e as pastas mais pesadas do armazém.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/use/warehouse/">O armazém</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/use/warehouse/">O armazém</a></p></div>

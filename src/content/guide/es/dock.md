@@ -72,4 +72,4 @@ Una franja que termina antes de empezar pasa la medianoche: `22:00 → 06:00` cu
 
 > **Ejemplo** Para dejar libre su conexión durante el día: de lunes a viernes, de 08:00 a 19:00, **Limitar el gálibo** a 2 MB/s.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/dock/">El muelle</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Horarios del muelle</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Estados</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/dock/">El muelle</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Horarios del muelle</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Estados</a></p></div>

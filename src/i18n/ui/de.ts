@@ -77,12 +77,12 @@ const de: Dict = {
     },
     foot: {
       tagline: 'Der selbst gehostete Download-Manager, in dem jede Datei als Paket reist.',
-      team: 'Ein Projekt von SOKTeam',
+      team: 'Ein Projekt von Opale',
       help: 'Hilfe',
       code: 'Code',
       docker: 'Docker',
       license: 'Lizenz AGPL-3.0',
-      credits: '© {year} SOKTeam. Fret ist mit keinem der genannten Dienste verbunden. Es lädt herunter, was Sie herunterladen dürfen.',
+      credits: '© {year} Opale. Fret ist mit keinem der genannten Dienste verbunden. Es lädt herunter, was Sie herunterladen dürfen.',
     },
   },
   home: {
@@ -215,7 +215,7 @@ const de: Dict = {
         ['Ihre Schlüssel und Konten', 'dieselbe Datenbank', '<strong>Mit AES verschlüsselt.</strong> Der Schlüssel liegt in einer Datei, die nur Fret lesen kann.'],
         ['Ihr Passwort', 'dieselbe Datenbank, als Hash', '<strong>Nie im Klartext gespeichert:</strong> nur sein argon2id-Hash, aus dem es sich nicht zurückgewinnen lässt.'],
         ['Ihre Dateien', 'Ihr Download-Ordner', 'Dort zugestellt, wo Sie es gewählt haben, und nirgendwo sonst.'],
-        ['Was hinausgeht', 'zu den Transporteuren Ihrer Links', '<strong>Sonst nichts:</strong> keine Statistiken, keine Berichte, kein SOKTeam-Konto.'],
+        ['Was hinausgeht', 'zu den Transporteuren Ihrer Links', '<strong>Sonst nichts:</strong> keine Statistiken, keine Berichte, kein Opale-Konto.'],
       ],
       facts: [
         ['Für andere Websites gesperrt', 'Eine in Ihrem Browser geöffnete Webseite kann Fret keine Befehle an Ihrer Stelle geben.'],
@@ -448,12 +448,12 @@ const de: Dict = {
     title: 'Versionen - Fret',
     description: 'Alle veröffentlichten Versionen von Fret, mit Datum, Downloads und Versionshinweisen.',
     h1: ['Alle', 'Versionen.'],
-    lead: 'Alle veröffentlichten Versionen von Fret, die neueste zuerst. Das Docker-Image jeder Version ist <code>ghcr.io/sokteam/fret</code> mit ihrer Nummer als Tag.',
+    lead: 'Alle veröffentlichten Versionen von Fret, die neueste zuerst. Das Docker-Image jeder Version ist <code>ghcr.io/opalehq/fret</code> mit ihrer Nummer als Tag.',
     cols: ['Version', 'Datum', 'Downloads'],
     latest: 'neueste',
     notes: 'Hinweise',
     noArchive: 'nur Docker-Image',
-    unavailable: 'Es wurde noch keine Version veröffentlicht. Verfolgen Sie das Projekt auf <a href="https://github.com/SOKTeam/fret">GitHub</a>.',
+    unavailable: 'Es wurde noch keine Version veröffentlicht. Verfolgen Sie das Projekt auf <a href="https://github.com/opalehq/fret">GitHub</a>.',
   },
   guide: {
     title: 'Benutzeranleitung - Fret',

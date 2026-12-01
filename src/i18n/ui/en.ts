@@ -80,12 +80,12 @@ const en = {
     },
     foot: {
       tagline: 'The self-hosted download manager where every file travels as a parcel.',
-      team: 'A SOKTeam project',
+      team: 'An Opale project',
       help: 'Help',
       code: 'Code',
       docker: 'Docker',
       license: 'AGPL-3.0 license',
-      credits: '© {year} SOKTeam. Fret is not affiliated with any of the services named. It downloads what you have the right to download.',
+      credits: '© {year} Opale. Fret is not affiliated with any of the services named. It downloads what you have the right to download.',
     },
   },
   home: {
@@ -219,7 +219,7 @@ const en = {
         ['Your keys and accounts', 'the same database', '<strong>Encrypted with AES.</strong> The encryption key stays in a file only Fret can read.'],
         ['Your password', 'the same database, as a hash', '<strong>Never kept as is:</strong> only its argon2id hash, which cannot give it back.'],
         ['Your files', 'your download folder', 'Delivered where you chose, and nowhere else.'],
-        ['What goes out', 'to the carriers of your links', '<strong>Nothing else:</strong> no statistics, no report, no SOKTeam account.'],
+        ['What goes out', 'to the carriers of your links', '<strong>Nothing else:</strong> no statistics, no report, no Opale account.'],
       ],
       facts: [
         ['Closed to other sites', 'A web page open in your browser cannot order Fret around in your place.'],
@@ -452,12 +452,12 @@ const en = {
     title: 'Releases - Fret',
     description: 'Every published version of Fret, with its date, its downloads and its notes.',
     h1: ['All', 'versions.'],
-    lead: 'Every published version of Fret, from the newest. The Docker image of each version is <code>ghcr.io/sokteam/fret</code> with its number as the tag.',
+    lead: 'Every published version of Fret, from the newest. The Docker image of each version is <code>ghcr.io/opalehq/fret</code> with its number as the tag.',
     cols: ['Version', 'Date', 'Downloads'],
     latest: 'latest',
     notes: 'Notes',
     noArchive: 'Docker image only',
-    unavailable: 'No version has been published yet. Follow the project on <a href="https://github.com/SOKTeam/fret">GitHub</a>.',
+    unavailable: 'No version has been published yet. Follow the project on <a href="https://github.com/opalehq/fret">GitHub</a>.',
   },
   guide: {
     title: 'User guide - Fret',

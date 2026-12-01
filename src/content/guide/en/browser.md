@@ -23,11 +23,11 @@ This is the simplest case: there is nothing to do. With Docker, just check that 
 The browser sends the links to **your** computer, not to the NAS. That address must therefore lead to Fret. Two ways:
 
 - **an extension that lets you choose the address** it sends to: enter the address of your NAS and port `9666`;
-- **a port forward** from your computer to the NAS. The [Collection](https://sokteam.github.io/fret/use/collection/) page of the documentation gives the command.
+- **a port forward** from your computer to the NAS. The [Collection](https://opalehq.github.io/fret/use/collection/) page of the documentation gives the command.
 
 ## If nothing arrives
 
 - Check that **Collection (Click'n'Load)** is on in **Settings › Collection and unpacking**: the listening address is shown there.
 - If JDownloader or pyLoad runs on the same machine, they already use port `9666`, and Fret starts without collection. Close them, then restart Fret.
 
-<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://sokteam.github.io/fret/use/collection/">Collection</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Configuration</a></p></div>
+<div class="more"><b>Go further</b><p>The technical documentation, for the details and the advanced settings: <a href="https://opalehq.github.io/fret/use/collection/">Collection</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Configuration</a></p></div>

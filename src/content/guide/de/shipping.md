@@ -55,4 +55,4 @@ Fret lädt nie zweimal dasselbe herunter. Ein Link, der schon an der Rampe ist o
 
 Um sie erneut herunterzuladen, löschen oder benennen Sie zuerst die vorhandene Datei um, öffnen Sie dann das Paket und klicken Sie auf **Zurück zur Rampe**.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/new-shipment/">Neue Sendung</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Kommandozeile</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/new-shipment/">Neue Sendung</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Kommandozeile</a></p></div>

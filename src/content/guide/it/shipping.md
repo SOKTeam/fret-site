@@ -55,4 +55,4 @@ Fret non scarica mai due volte la stessa cosa. Un link già in banchina o già c
 
 Per scaricarlo di nuovo, prima elimini o rinomini il file esistente, poi apra il pacco e clicchi su **Rimanda in banchina**.
 
-<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://sokteam.github.io/fret/use/new-shipment/">Nuova spedizione</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Riga di comando</a></p></div>
+<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://opalehq.github.io/fret/use/new-shipment/">Nuova spedizione</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Riga di comando</a></p></div>

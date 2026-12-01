@@ -55,4 +55,4 @@ Fret nunca descarga dos veces lo mismo. Un enlace que ya está en el muelle o ya
 
 Para descargarlo de nuevo, primero elimine o cambie el nombre del archivo existente, luego abra el paquete y haga clic en **Devolver al muelle**.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/new-shipment/">Nuevo envío</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Línea de comandos</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/new-shipment/">Nuevo envío</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Línea de comandos</a></p></div>

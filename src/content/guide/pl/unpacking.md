@@ -46,4 +46,4 @@ Paczka pozostaje **Doręczona**, a jej strona pokazuje **Rozpakowanie w toku** z
 
 Wpisane hasło staje się hasłem przesyłki. To samo działanie istnieje w magazynie: **Rozpakuj ponownie**.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/unpacking/">Rozpakowywanie</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/unpacking/">Rozpakowywanie</a></p></div>

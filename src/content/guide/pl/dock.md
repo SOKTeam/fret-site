@@ -72,4 +72,4 @@ Przedział, który kończy się przed początkiem, trwa przez północ: `22:00 �
 
 > **Przykład** Aby w ciągu dnia łącze było wolne: od poniedziałku do piątku, od 08:00 do 19:00, **Zmniejsz skrajnię** do 2 MB/s.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/dock/">Rampa</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Godziny pracy rampy</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Stany</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/dock/">Rampa</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Godziny pracy rampy</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Stany</a></p></div>

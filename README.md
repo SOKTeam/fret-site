@@ -1,6 +1,6 @@
 # Fret - Website
 
-Showcase website and user guide of [Fret](https://github.com/SOKTeam/fret), the self-hosted download manager where every file travels as a parcel. Live at [fretfromsokteam.vercel.app](https://fretfromsokteam.vercel.app).
+Showcase website and user guide of [Fret](https://github.com/opalehq/fret), the self-hosted download manager where every file travels as a parcel. Live at [fretfromsokteam.vercel.app](https://fretfromsokteam.vercel.app).
 
 It is a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), in eight languages: English, French, German, Spanish, Italian, Polish, European Portuguese and Russian.
 
@@ -15,7 +15,7 @@ It is a static site built with [Astro](https://astro.build) and [Tailwind CSS](h
 | `/roadmap` | What comes next |
 | `/releases` | Every published version |
 | `/guide` | User guide (see [User guide](#user-guide)) |
-| `/docs` | Redirects to the technical documentation, [sokteam.github.io/fret](https://sokteam.github.io/fret/) |
+| `/docs` | Redirects to the technical documentation, [opalehq.github.io/fret](https://opalehq.github.io/fret/) |
 
 Each route also exists under a language prefix: `/fr/carriers`, `/de/guide/dock`… English has none.
 
@@ -96,7 +96,7 @@ Three things on the site come from Fret itself. They are not read at build time,
 
 - **The carriers**: `pnpm carriers --fret ~/path/to/fret` starts Fret for a moment and writes `src/data/carriers.json` from `GET /api/v1/carriers`. A few facts only the interface of the app knows (no free mode for Rapidgator, the quota per IP address of MEGA…) are the `NOTES` of `src/data/carriers.ts`: keep them in step with the app. The home page and the roadmap name some counts in words ("eight hosters"): read them again when a service is added.
 - **The screenshots**: `pnpm shots --fret ~/path/to/fret` sets up a demo scene and takes the three screens of the Features page in every language, dark and light, into `public/shots/<lang>/`. It needs Google Chrome and macOS (images are resized with `sips`). Fret really writes what it downloads: the scene writes about 3 GB in a temporary folder, deleted at the end, and the script stops below 8 GB free.
-- **The release data**: `src/lib/release.js` calls the GitHub API at build time for the versions of `SOKTeam/fret` and their archives. Redeploy the site after each release. If GitHub cannot be reached, the links lead to the releases page: the site never shows a version number it has not read.
+- **The release data**: `src/lib/release.js` calls the GitHub API at build time for the versions of `opalehq/fret` and their archives. Redeploy the site after each release. If GitHub cannot be reached, the links lead to the releases page: the site never shows a version number it has not read.
 
 ## Share image
 
@@ -112,6 +112,6 @@ The site is hosted on [Vercel](https://vercel.com), which runs `pnpm build` and 
 
 ## Related
 
-- [Fret](https://github.com/SOKTeam/fret)
-- [Technical documentation](https://sokteam.github.io/fret/)
-- [Releases](https://github.com/SOKTeam/fret/releases)
+- [Fret](https://github.com/opalehq/fret)
+- [Technical documentation](https://opalehq.github.io/fret/)
+- [Releases](https://github.com/opalehq/fret/releases)

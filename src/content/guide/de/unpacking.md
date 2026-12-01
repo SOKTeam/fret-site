@@ -46,4 +46,4 @@ Das Paket bleibt **Zugestellt**, und seine Seite zeigt **Auspacken ausstehend** 
 
 Das eingegebene Passwort wird zum Passwort der Sendung. Dieselbe Aktion gibt es im Lager: **Erneut auspacken**.
 
-<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://sokteam.github.io/fret/use/unpacking/">Auspacken</a></p></div>
+<div class="more"><b>Mehr erfahren</b><p>Die technische Dokumentation (auf Englisch), für Details und erweiterte Einstellungen: <a href="https://opalehq.github.io/fret/use/unpacking/">Auspacken</a></p></div>

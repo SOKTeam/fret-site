@@ -45,4 +45,4 @@ Haga clic en un envío: aparece su etiqueta, con sus paquetes y su carpeta. Pued
 
 A la derecha de la pantalla, **Tu disco** muestra el espacio usado y el espacio libre, y las carpetas más pesadas del almacén.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/warehouse/">El almacén</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/warehouse/">El almacén</a></p></div>

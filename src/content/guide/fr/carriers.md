@@ -60,4 +60,4 @@ Certains hébergeurs imposent aussi une attente avant chaque téléchargement gr
 
 > **Rapidgator** En mode gratuit, Rapidgator demande un captcha, que Fret ne résout pas : ses liens attendent un compte ou un transitaire qui le prend en charge.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/carriers/">Transporteurs et transitaires</a> · <a href="https://sokteam.github.io/fret/reference/services/">Services pris en charge</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/carriers/">Transporteurs et transitaires</a> · <a href="https://opalehq.github.io/fret/reference/services/">Services pris en charge</a></p></div>

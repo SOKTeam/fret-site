@@ -46,4 +46,4 @@ A encomenda fica **Entregue**, e a sua página mostra **Desembalagem pendente** 
 
 A palavra-passe que escreve passa a ser a palavra-passe do envio. A mesma ação existe no armazém: **Desembalar de novo**.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/use/unpacking/">Desembalagem</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/use/unpacking/">Desembalagem</a></p></div>

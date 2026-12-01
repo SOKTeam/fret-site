@@ -46,4 +46,4 @@ Il pacco resta **Consegnato**, e la sua pagina mostra **Spacchettamento in sospe
 
 La password che scrive diventa la password della spedizione. La stessa azione esiste in magazzino: **Spacchetta di nuovo**.
 
-<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://sokteam.github.io/fret/use/unpacking/">Spacchettamento</a></p></div>
+<div class="more"><b>Per saperne di più</b><p>La documentazione tecnica (in inglese), per i dettagli e le impostazioni avanzate: <a href="https://opalehq.github.io/fret/use/unpacking/">Spacchettamento</a></p></div>

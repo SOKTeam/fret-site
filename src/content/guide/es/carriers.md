@@ -60,4 +60,4 @@ Algunos alojamientos imponen además una espera antes de cada descarga gratuita:
 
 > **Rapidgator** En modo gratuito, Rapidgator pide un captcha, que Fret no resuelve: sus enlaces esperan una cuenta o un transitario que lo admita.
 
-<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://sokteam.github.io/fret/use/carriers/">Transportistas y transitarios</a> · <a href="https://sokteam.github.io/fret/reference/services/">Servicios compatibles</a></p></div>
+<div class="more"><b>Para ir más lejos</b><p>La documentación técnica (en inglés), para los detalles y los ajustes avanzados: <a href="https://opalehq.github.io/fret/use/carriers/">Transportistas y transitarios</a> · <a href="https://opalehq.github.io/fret/reference/services/">Servicios compatibles</a></p></div>

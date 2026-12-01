@@ -23,11 +23,11 @@ To najprostszy przypadek: nie trzeba nic robić. Przy Dockerze wystarczy sprawdz
 Przeglądarka wysyła linki do **Państwa** komputera, a nie do NAS-a. Ten adres musi więc prowadzić do Fret. Są dwa sposoby:
 
 - **rozszerzenie, w którym można wybrać adres** docelowy: należy wpisać adres NAS-a i port `9666`;
-- **przekierowanie portu** z komputera na NAS. Strona [Collection](https://sokteam.github.io/fret/use/collection/) dokumentacji podaje polecenie.
+- **przekierowanie portu** z komputera na NAS. Strona [Collection](https://opalehq.github.io/fret/use/collection/) dokumentacji podaje polecenie.
 
 ## Jeśli nic nie dociera
 
 - Proszę sprawdzić, czy **Odbiór (Click'n'Load)** jest włączony w **Ustawienia › Odbiór i rozpakowywanie**: tam widać adres nasłuchu.
 - Jeśli na tym samym komputerze działa JDownloader lub pyLoad, zajmują już port `9666`, a Fret startuje bez odbioru. Należy je zamknąć, a potem uruchomić Fret ponownie.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/collection/">Odbiór</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Konfiguracja</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/collection/">Odbiór</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Konfiguracja</a></p></div>

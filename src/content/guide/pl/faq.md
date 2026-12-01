@@ -61,6 +61,6 @@ Fret przestał odpowiadać: uruchamia się ponownie albo zerwała się sieć. In
 
 ### Nie pamiętam hasła
 
-Strona [Troubleshooting](https://sokteam.github.io/fret/operate/troubleshooting/) dokumentacji wyjaśnia, jak usunąć je z serwera. Fret poprosi wtedy o nowe, jak przy pierwszym uruchomieniu: przesyłki, konta i tokeny zostają zachowane.
+Strona [Troubleshooting](https://opalehq.github.io/fret/operate/troubleshooting/) dokumentacji wyjaśnia, jak usunąć je z serwera. Fret poprosi wtedy o nowe, jak przy pierwszym uruchomieniu: przesyłki, konta i tokeny zostają zachowane.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/reference/statuses/">Stany</a> · <a href="https://sokteam.github.io/fret/operate/troubleshooting/">Rozwiązywanie problemów</a> · <a href="https://sokteam.github.io/fret/operate/upgrading/">Aktualizacja</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/reference/statuses/">Stany</a> · <a href="https://opalehq.github.io/fret/operate/troubleshooting/">Rozwiązywanie problemów</a> · <a href="https://opalehq.github.io/fret/operate/upgrading/">Aktualizacja</a></p></div>

@@ -72,4 +72,4 @@ Une plage qui finit avant son début passe minuit : `22:00 → 06:00` couvre la 
 
 > **Exemple** Pour garder votre connexion libre en journée : du lundi au vendredi, de 08:00 à 19:00, **Limiter le gabarit** à 2 Mo/s.
 
-<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://sokteam.github.io/fret/use/dock/">Le quai</a> · <a href="https://sokteam.github.io/fret/use/dock-hours/">Horaires du quai</a> · <a href="https://sokteam.github.io/fret/reference/statuses/">Statuts</a></p></div>
+<div class="more"><b>Pour aller plus loin</b><p>La documentation technique, pour les détails et les réglages avancés : <a href="https://opalehq.github.io/fret/use/dock/">Le quai</a> · <a href="https://opalehq.github.io/fret/use/dock-hours/">Horaires du quai</a> · <a href="https://opalehq.github.io/fret/reference/statuses/">Statuts</a></p></div>

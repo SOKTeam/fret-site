@@ -55,4 +55,4 @@ Fret nigdy nie pobiera dwa razy tego samego. Link, który jest już na rampie lu
 
 Aby pobrać go ponownie, należy najpierw usunąć istniejący plik lub zmienić jego nazwę, a potem otworzyć paczkę i kliknąć **Odeślij na rampę**.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/new-shipment/">Nowa przesyłka</a> · <a href="https://sokteam.github.io/fret/use/command-line/">Wiersz poleceń</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/new-shipment/">Nowa przesyłka</a> · <a href="https://opalehq.github.io/fret/use/command-line/">Wiersz poleceń</a></p></div>

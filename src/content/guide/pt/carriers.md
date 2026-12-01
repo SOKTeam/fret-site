@@ -60,4 +60,4 @@ Alguns serviços impõem também uma espera antes de cada transferência gratuit
 
 > **Rapidgator** Em modo gratuito, o Rapidgator pede um captcha, que o Fret não resolve: as suas ligações esperam por uma conta ou por um transitário que o suporte.
 
-<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://sokteam.github.io/fret/use/carriers/">Transportadoras e transitários</a> · <a href="https://sokteam.github.io/fret/reference/services/">Serviços suportados</a></p></div>
+<div class="more"><b>Para saber mais</b><p>A documentação técnica (em inglês), para os detalhes e as definições avançadas: <a href="https://opalehq.github.io/fret/use/carriers/">Transportadoras e transitários</a> · <a href="https://opalehq.github.io/fret/reference/services/">Serviços suportados</a></p></div>

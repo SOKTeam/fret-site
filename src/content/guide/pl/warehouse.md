@@ -45,4 +45,4 @@ Po kliknięciu przesyłki pojawia się jej etykieta, z paczkami i folderem. Moż
 
 Po prawej stronie ekranu **Twój dysk** pokazuje zajęte i wolne miejsce oraz największe foldery magazynu.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/warehouse/">Magazyn</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/warehouse/">Magazyn</a></p></div>

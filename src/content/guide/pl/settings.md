@@ -48,4 +48,4 @@ Te ustawienia dotyczą tylko **tej przeglądarki**:
 
 Tokeny pozwalają wierszowi poleceń i skryptom korzystać z Fret bez przeglądarki. Proszę nadać tokenowi nazwę, kliknąć **Utwórz**, a potem **Kopiuj**: token jest pokazywany **tylko raz**. **Unieważnij** go usuwa, a skrypty, które go używały, od razu tracą dostęp.
 
-<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://sokteam.github.io/fret/use/settings/">Ustawienia</a> · <a href="https://sokteam.github.io/fret/operate/configuration/">Konfiguracja</a> · <a href="https://sokteam.github.io/fret/api/">API</a></p></div>
+<div class="more"><b>Więcej informacji</b><p>Dokumentacja techniczna (po angielsku), ze szczegółami i ustawieniami zaawansowanymi: <a href="https://opalehq.github.io/fret/use/settings/">Ustawienia</a> · <a href="https://opalehq.github.io/fret/operate/configuration/">Konfiguracja</a> · <a href="https://opalehq.github.io/fret/api/">API</a></p></div>
