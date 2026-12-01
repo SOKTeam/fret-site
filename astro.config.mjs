@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
     // Public URL of the site: used for canonical links, Open Graph URLs and the sitemap
-    site: 'https://fretfromsokteam.vercel.app',
+    site: 'https://fret.opalehq.dev',
     // Match the internal links (/docs, not /docs/) so canonical URLs and the sitemap agree
     trailingSlash: 'never',
     // Astro 7 defaults to JSX whitespace rules, which drop the space between
